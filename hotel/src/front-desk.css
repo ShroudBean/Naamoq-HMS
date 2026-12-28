@@ -1,0 +1,186 @@
+/* No Preflight. Utilities are prefixed and built only from the desk components. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw) source(none);
+@source "./FrontDesk.tsx";
+@source "./components/ui/button.tsx";
+
+@font-face{
+  font-family: "Desk Noto"; font-style:normal; font-weight:100 900; font-display:swap;
+  src:url("@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-latin-wght-normal.woff2?inline") format("woff2");
+}
+@font-face{
+  font-family: "Desk Noto"; font-style:normal; font-weight:100 900; font-display:swap;
+  src:url("@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2?inline") format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CFF,U+200B-200D,U+20B9,U+25CC,U+A8E0-A8FF;
+}
+
+@media screen {
+.app[data-front],.app>aside {
+  --ink:#18202f;--muted:#556175;--line:#d9dfe8;--accent:#175bd1;--soft:#ebf3ff;--wash:#f7f9fc;
+  color:var(--ink);font:14px/1.45 "Desk Noto",sans-serif;font-variant-numeric:tabular-nums;
+}
+.app[data-front] :is(button,input,select,textarea,dialog),.app>aside button{font-family:inherit}
+html body :is(.app[data-front],.app>aside) :focus-visible{
+  outline:3px solid #175bd1;outline-offset:2px;box-shadow:none;
+}
+.app>aside {background:#f8f9fb;border-color:var(--line)}
+.app>aside .logo span {background:#175bd1}
+.app>aside nav button {color:#394557}
+.app>aside nav button:hover:not(:disabled){background:#eef1f6;color:#172033}
+.app>aside nav button.chosen,.app>aside nav button.chosen:hover:not(:disabled){
+  background:#e1edff;color:#124fae;font-weight:650
+}
+html[data-rnd] .app button.installDemo{
+  background:transparent;color:#46546a;border:1px solid #d9dfe8;
+  border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px;box-shadow:none
+}
+html[data-rnd] .app button.installDemo:hover:not(:disabled){background:#edf1f8}
+.app[data-front]>main{background:white}
+.app[data-front]>main>header.deskHeader{height:64px;border-color:var(--line)}
+.app[data-front]>main>header .openSearch{background:#f7f9fc;border-color:var(--line)}
+.app[data-front] .propertyMenu .mark{background:var(--accent);color:white;width:24px;height:24px;border-radius:6px}
+.app[data-front] .sync.live{color:#164f9e;background:#eaf3ff}
+.app[data-front] .sync.live::before{background:currentColor}
+.app[data-front] dialog::backdrop{background:rgb(17 24 39 / 36%);backdrop-filter:none}
+.app[data-front] .signPad canvas{background:white}
+.app[data-front] .entryDialog button.primary:hover:not(:disabled){background:#114aaa}
+.app[data-front]>main>section:not(:has(.pocket)){padding-top:24px}
+.app[data-front] .fd {color:var(--ink);letter-spacing:normal}
+.fd h1{font-size:24px;line-height:32px;font-weight:650;letter-spacing:-.6px}
+.app .fd h2{font-size:18px;line-height:24px;font-weight:650;letter-spacing:-.32px}
+.fd :is(strong,b){font-weight:640}
+.fdHead {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fdHead time{font-size:12px;color:var(--muted)}
+.fdHead>div{margin-left:auto}
+.app .fd :is(button,input,select){font-size:14px;letter-spacing:normal;line-height:20px;border-radius:8px}
+.app .fd button[data-slot]{white-space:normal;text-align:center;border:1px solid transparent}
+.app .fd button[data-variant=outline]{border-color:#cfd7e3}
+.app .fd button[data-slot]:hover:not(:disabled){background:#eff4fc;color:#124fae}
+.app .fd button[data-variant=default]:hover:not(:disabled){background:#114aaa;color:white}
+.fd button svg,.fd label svg{width:16px;height:16px}
+.fdSummary{display:flex;align-items:center;margin:12px 0 24px;gap:0;color:#46546a}
+.fdSummary span{display:flex;align-items:center;gap:4px;line-height:20px}
+.fdSummary span+span{margin-left:16px;border-left:1px solid var(--line);padding-left:16px}
+.app .fdSummary button{font:inherit;display:flex;align-items:center;background:transparent;border:0;gap:4px;padding:0;margin:-10px 0;min-height:40px;color:inherit}
+.app .fdSummary button[aria-expanded=true] svg{transform:rotate(180deg)}
+.fdOccupancy{font-size:12px;margin:-8px 0 20px}
+.fdSummary strong{font-size:18px;color:var(--ink)}
+.fdLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,364px);gap:28px;align-items:start}
+.fdTasks {border:1px solid var(--line);border-radius:12px;margin:12px 0 24px}
+.fdTasks p{margin:0;padding:16px}
+.fdTask {display:grid;grid-template-columns:minmax(152px,1fr) minmax(0,1.5fr) minmax(116px,1fr);align-items:center;gap:8px;min-height:48px;padding:4px 12px 4px 16px}
+.fdTask+.fdTask{border-top:1px solid #e6eaf0}
+.fdTask div span,.fdRooms h2 span{color:var(--muted);font-size:14px;font-weight:500;margin-left:4px}
+.fdTask>span{color:var(--muted);padding-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app .fdTask select{color:#404e64;width:100%;padding:4px;min-height:32px;border:1px solid var(--line)}
+.fdTask button{justify-self:end}
+.fdRooms{display:grid;grid-template-columns:1fr minmax(132px,auto) minmax(184px,40%);align-items:center;gap:8px}
+.fdRooms label{position:relative;margin:0;display:block;min-width:0}
+.fdRooms label svg{position:absolute;top:50%;transform:translateY(-50%);left:12px;color:var(--muted)}
+.app .fdRooms :is(input,select){border-color:var(--line);width:100%;height:40px;color:var(--ink);padding:8px}
+.app .fdRooms label input{padding-left:36px;font-weight:400}
+.fdRooms input::placeholder{color:var(--muted)}
+.fdFloor h3{margin:16px 0 8px;font-size:12px;line-height:20px;color:var(--muted);font-weight:650}
+.fdTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:12px}
+.app .fdTile,.app .fdState{--tile:#fff;--edge:#d6dde7;--status:#475569}
+.app .fdTile[data-state=occupied],.app .fdState[data-status=occupied]{--tile:#eaf3ff;--edge:#c0d9fc;--status:#164f9e}
+.app .fdTile[data-state=cleaning],.app .fdState[data-status=cleaning]{--tile:#fff6de;--edge:#f1d697;--status:#88500d}
+.app .fdTile[data-state=reserved],.app .fdState[data-status=reserved]{--tile:#f4efff;--edge:#ddd0fa;--status:#633ea1}
+.app .fd button.fdTile{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:start;
+  background:var(--tile);border:1px solid var(--edge);color:var(--ink);text-align:left;padding:12px;gap:4px;
+  min-height:96px;box-shadow:none
+}
+.app .fd button.fdTile:hover:not(:disabled){border-color:var(--accent);background:var(--tile)}
+.app .fd button.fdTile[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fdTile strong{overflow-wrap:anywhere;max-width:100%;font-size:18px;line-height:24px}
+.fdTile span{font-weight:450;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app .fdTile small,.fdState{color:var(--status);font-weight:580;font-size:12px;line-height:16px}
+.fdState{background:var(--tile);border:1px solid var(--edge);border-radius:6px;padding:4px 8px}
+.app .fd #detail.fdPanel{
+  position:sticky;top:80px;margin:0;width:100%;min-width:0;padding:20px;border:1px solid var(--line);border-radius:12px;
+  background:white;overflow-wrap:anywhere;box-shadow:none
+}
+.fdPanelTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fdPanelTop h2{margin-right:auto}
+.fdPanelTop>span:last-child{width:100%;font-size:12px;color:var(--muted)}
+.fdGuest{display:grid;gap:4px;padding:16px 0;margin-top:16px;border-block:1px solid var(--line)}
+.fdGuest strong{font-size:18px;line-height:24px;letter-spacing:-.3px}
+.fdGuest span{color:var(--muted);font-size:12px;margin-top:8px}
+.fdPanel dl{margin:16px 0;display:grid;gap:8px;font-size:12px;line-height:20px}
+.fdPanel dl>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fdPanel dt{color:var(--muted)}
+.fdPanel dd{margin:0 0 0 auto;text-align:right;font-weight:520}
+.fdPanel details{margin-top:12px;border-top:1px solid var(--line)}
+.fdPanel summary{font-size:12px;cursor:pointer;color:var(--muted);padding-top:12px;font-weight:550}
+.fdPanel details dl{margin-bottom:0}
+.fdError,.fdEmpty{padding:16px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.fdError{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+}
+@media screen and (min-width:801px){
+  .app>aside{padding:0 12px 12px}
+  .app>aside .logo{height:64px;padding-inline:8px}
+  .app>aside .navGroup{font-size:12px;color:#5b6677;font-weight:620;padding:12px 8px 4px;line-height:16px}
+  .app>aside nav button,.app>aside nav button:nth-child(5){
+    margin:0;min-height:40px;padding:8px;gap:8px;font-size:14px;line-height:20px
+  }
+  .app>aside .navFooter{margin-top:auto;padding:12px 8px 0;display:grid;gap:8px}
+  .navFooter small{color:#566174;font-size:12px;line-height:16px}
+}
+@media screen and (min-width:801px) and (max-width:1120px){
+  .app>aside {padding-inline:8px}
+  .app>aside nav button{font-size:14px}
+  .fdLayout{gap:16px;grid-template-columns:minmax(0,1fr) minmax(256px,36%)}
+  .app .fd #detail.fdPanel{padding:16px}
+  .fdRooms{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .fdRooms h2{grid-column:1/-1}
+  .fdTiles{gap:8px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+  .fdHead{display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
+  .fdHead time{grid-row:2;grid-column:1}
+  .fdHead>div{grid-row:1/3;grid-column:2}
+}
+@media screen and (max-width:1000px){
+  .fdTask{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 12px}
+  .fdTask>div{grid-column:1}
+  .fdTask>span,.app .fdTask select{grid-column:1;grid-row:2;padding-left:0;font-size:12px;line-height:16px}
+  .fdTask>div{overflow-wrap:anywhere}
+  .fdTask button{grid-column:2;grid-row:1/3;max-width:124px}
+  .fdTask:has(>div:only-child){display:flex;min-height:40px}
+}
+@media screen and (max-width:800px){
+  .app[data-front]>main>section:not(:has(.pocket)){padding:16px 16px 36px}
+  .fdHead{display:grid;grid-template-columns:auto 1fr;gap:12px 8px}
+  .fdHead time{justify-self:end;text-align:right}
+  .fdHead>div{margin:0;grid-column:1/-1}
+  .fdHead>div button{flex:1 1 auto}
+  .app .fd button[data-slot],.app .fd #detail.fdPanel button{min-height:44px;font-size:14px;padding:8px}
+  .app .fd :is(select,input){min-height:44px}
+  .app .fdTask select{min-height:44px;padding:4px}
+  .fdSummary{font-size:12px;justify-content:space-between;margin:16px 0 20px}
+  .fdSummary span+span{margin:0;padding-left:8px}
+  .app .fdSummary button{margin:-12px 0;min-height:44px}
+  .fdSummary button svg{width:12px}
+  .fdLayout .fdRooms select{font-size:12px}
+  .fdHead>div button{overflow-wrap:anywhere}
+  .fdLayout{display:block}
+  .fdTasks{margin:8px 0 20px}
+  .fdRooms{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .fdRooms h2{grid-column:1/-1}
+
+  .fdTiles{gap:8px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  .app .fd .sheetBody #detail.fdPanel{position:static;border:0;padding:0;margin:12px 0 0}
+  .fdPanelTop>span:last-child{width:auto}
+  .app .fd .sheetBody>.title h2{font-size:18px}
+  .app .fd .sheetBody>.title button{width:44px;height:44px}
+  .fdPanel summary{min-height:44px}
+  html[data-rnd] .app button.installDemo{padding:8px;font-size:12px;min-height:44px}
+}
+@media screen and (max-width:370px){
+  .app[data-front]>main>section:not(:has(.pocket)){padding-inline:12px}
+  .fdHead>div svg{display:none}
+  .app .fdSummary button,.fdSummary span{gap:2px}
+  .fdSummary{font-size:12px}
+  .fdSummary strong{font-size:18px}
+  .fdSummary span+span{padding-left:4px}
+  .app .fd .fdRooms :is(input,select){font-size:12px}
+}

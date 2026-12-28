@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="180" viewBox="0 0 680 180">
+<defs>
+<linearGradient id="s" x2="0.28" y2="1"><stop stop-color="#96f3ef"/><stop offset="1" stop-color="#c4eaff" stop-opacity=".05"/></linearGradient>
+<radialGradient id="g"><stop stop-color="#ffd798" stop-opacity=".6"/><stop offset="1" stop-color="#ffcfad" stop-opacity="0"/></radialGradient>
+<g id="p"><path d="M0 0l-3 8 2-1-4 8 3-1-5 8 5-1-6 9 7-2v5h2v-5l7 2-6-9 5 1-5-8 3 1-4-8 2 1Z"/></g>
+<g id="grove"><use href="#p"/><use href="#p" x="12" y="-9"/><use href="#p" x="22" y="-4"/><use href="#p" x="29" y="-14"/><use href="#p" x="38"/><use href="#p" x="48" y="-8"/></g>
+</defs>
+<circle cx="527" cy="66" r="105" fill="url(#g)"/><circle cx="527" cy="65" r="28" fill="#ffe3a4"/>
+<path fill="#82c8d7" opacity=".55" d="M0 164l120-40 41 7 65-45 21 7 43-32 48 32 21-9 28 24 46-28 11 6 38-21 50 23 70-38 78 18v112H0Z"/>
+<path fill="#458dac" d="M106 180l124-69 31-5 60-47 17 8 40-43 14 13 10-5 42 49 9-5 48 31 84-46 29-3 43-32 23 26v128Z"/>
+<path fill="url(#s)" d="M261 106l60-47 17 8 40-43 14 13 10-5 42 49-17-7-23-26 7 22-29-34-14 25-2-11-31 37 4-16-19-6-10 20-2-12zM564 74l21-13 29-3 43-32-18 29-17 11 5-9-21 12 4-7z"/>
+<path fill="#1b6a8f" d="M99 180l133-60 49 8 58-37 17-3 23-27 12 5 23 27 29 12 30 17 65-33 19 5 68-27 55-26v139Z"/>
+<path fill="#105472" d="M76 180l187-44 65-12 44-25 21 5 64 32 19 7 88-25 57-31 59-4v97Z"/>
+<path fill="#123e60" d="M311 180l119-35 62-1 63-11 61-23 64-12v82Z"/>
+<g fill="#0a304e"><path d="M392 180l127-25 60-5 101-27v57Z"/><use href="#grove" transform="translate(452 157) scale(.45)"/><use href="#grove" transform="translate(481 147) scale(.58)"/><use href="#grove" transform="translate(510 144) scale(.56)"/><use href="#grove" transform="translate(538 134) scale(.7)"/><use href="#grove" transform="translate(572 124) scale(.93)"/><use href="#grove" transform="translate(616 108) scale(1.2)"/></g>
+<path stroke="#e3fafc" fill="none" stroke-width="1.5" d="M461 36q5-1 8 4 1-5 7-5m-28 10q4 0 6 3 2-4 6-4m9-18q3-1 5 2 2-3 5-3"/></svg>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6e2">
+<title>Naamoq Hotels — Hotel management software for Nepal</title>
+<meta name="description" content="Explore a hotel desk made for Nepal. Manage rooms, guests, meals and checkout, and try the offline app with a sample hotel.">
+<link rel="preload" href="/ilam.webp" as="image"><link rel="preload" href="/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head><body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg><a class="skip" href="#product">Skip to product tour</a>
+<header><nav aria-label="Main"><a class="brand" href="#home"><img src="/mark.svg" alt="">naamoq<span>Hotels</span></a>
+<button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+<div id="links"><a href="#product">Product</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#offline">Offline</a><a href="#faq">FAQ</a></div>
+<a class="sign" href="https://naamoq-hotels.adventurepoke2.workers.dev">Staff login <svg aria-hidden="true"><use href="#out"/></svg></a>
+</nav></header>
+<main>
+<section class="hero" id="home">
+ <div class="range"></div>
+ <div class="heroCopy">
+ <div class="eyebrow"><svg class="flag" viewBox="0 0 23 27" width="19" height="23" aria-hidden="true"><path d="M1 1V26H22L9 13H19Z" stroke="#fff" stroke-width="1.5" fill="#ef254e"/><circle cx="7" cy="20" r="2.3" fill="white"/><path fill="white" d="M4 7Q6 10 9 8Q6 13 4 7"/></svg> Hotel management for Nepal</div>
+ <h1>Your whole hotel.<br><em>One front desk.</em></h1>
+ <p>Check in guests, send orders to the kitchen and settle room bills from your phone or computer.</p>
+ <div class="calls"><a class="cta" href="https://naamoq-rnd.adventurepoke2.workers.dev">Try the demo <svg aria-hidden="true"><use href="#out"/></svg></a><a class="tour" href="#product">Take a tour <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+ </div>
+ <div class="demoWrap">
+  <a class="demoFrame" href="/desk.webp" aria-label="Enlarge the dashboard preview" data-enlarge>
+   <span class="browser"><span class="dots" aria-hidden="true"></span><span>Ilam Heights · Practice hotel</span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+   <img src="/desk.webp" width="1360" height="900" fetchpriority="high" alt="Naamoq overview of room availability and booked room value at the practice hotel">
+  </a>
+ </div>
+</section>
+<div class="langs"><strong>Use Naamoq in</strong><span>English</span><i></i><span lang="ne">नेपाली</span><i></i><span>Roman Nepali</span></div>
+<section class="product wrap" id="product">
+<div class="collection"><p class="label">Product tour</p>
+<h2>A day at the<br><em>front desk.</em></h2>
+<div id="features">
+ <button data-img="rooms" aria-pressed="true"><b>01</b><span>Rooms<small>Check reservations, find a free room and move a guest with their payments intact.</small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+ <button data-img="register" aria-pressed="false"><b>02</b><span>Guests<small>Record signatures, hide ID numbers and print the guest register for review.</small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+ <button data-img="food" aria-pressed="false"><b>03</b><span>Meals<small>Send meals to the kitchen, deduct stock and charge the right room in one step.</small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+ <button data-img="bill" aria-pressed="false"><b>04</b><span>Bills<small>Check room nights, meals and advances together. Print a guest statement with your hotel details.</small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+</div>
+</div>
+<div class="deviceScene">
+ <button class="step prev" aria-label="Previous preview" hidden><svg><use href="#right"/></svg></button>
+ <a class="device" href="/rooms.webp" data-enlarge aria-label="Enlarge the mobile preview"><img id="preview" width="375" height="850" src="/rooms.webp" alt="Rooms and reservations on mobile"></a>
+ <button class="step next" aria-label="Next preview" hidden><svg><use href="#right"/></svg></button>
+</div>
+</section>
+<section id="offline"><div class="wrap offline">
+<div><p class="label">Offline practice</p><h2>Wi-Fi down?<br><em>Keep checking in.</em></h2><p>The practice app saves changes on your device. Open it once online, then try a check-in with your connection off.</p>
+<a class="cta" href="https://naamoq-rnd.adventurepoke2.workers.dev">Open practice hotel <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="paper">
+<div class="paperHead"><img src="/mark.svg" alt=""><b>Ilam Heights</b><small>Sample bill</small></div>
+<h3>Room 102</h3>
+<label><span>Room · NPR 1,800 / night</span><input disabled required aria-label="Nights" type="number" value="2" min="1" max="99"></label>
+<label><span>Ilam tea · NPR 70</span><input disabled required aria-label="Cups of tea" type="number" value="2" min="0" max="999"></label>
+<label><span>Advance · NPR</span><input disabled required aria-label="Advance paid" type="number" value="700" min="0" max="999999"></label>
+<div class="balance"><span id="balanceLabel">Balance</span><output aria-live="polite">Rs. 3,040</output></div>
+<small>Change the nights, cups or advance to try a checkout.</small><noscript> The sample is fixed when JavaScript is off.</noscript></div>
+</div></section>
+<section class="wrap story" id="about">
+ <div><p class="label">About Naamoq</p><h2>It started with<br><em>a guest book.</em></h2></div>
+ <div><p>Naamoq Hotels began with a paper guest register in Ilam, Nepal. The same information now travels with the stay, from the first signature to the final room statement.</p>
+ <p>Switch between English, नेपाली and Roman Nepali. Explore a furnished sample hotel before bringing your team into a private workspace.</p><a href="#product">Explore the front desk ↑</a></div>
+</section>
+<section id="pricing"><div class="wrap story"><div><p class="label">Pricing</p><h2>Try it at<br><em>your pace.</em></h2></div>
+ <div class="offers"><article><h3>Practice hotel</h3><p>Explore rooms, orders and checkout with fictional records. No account required.</p><a href="https://naamoq-rnd.adventurepoke2.workers.dev">Open the demo ↗</a></article>
+ <article><h3>Hotel pilot</h3><p>Private workspace for a hotel team. Pilot access is by invitation. Subscription prices have not been announced.</p><a href="https://naamoq-hotels.adventurepoke2.workers.dev">Access your account ↗</a></article></div>
+</div></section>
+<section class="wrap faq" id="faq"><div><p class="label">Common questions</p><h2>Before you<br><em>check in.</em></h2></div>
+<div class="answers">
+<details open><summary>Can I try it without signing up?</summary><p>Yes. The demo opens Ilam Heights, a fictional hotel. Use fictional guest details only.</p></details>
+<details><summary>Can reception and the kitchen use separate devices?</summary><p>The shared pilot gives each staff member a login. Reception posts an order, the kitchen sees its ticket, and housekeeping sees the room after checkout. Shared staff sessions require an internet connection.</p></details>
+<details><summary>How do I install it?</summary><p>Open the practice hotel in your mobile browser and tap Install. On iPhone, use Safari’s Share menu and choose Add to Home Screen.</p></details>
+<details><summary>Can I use my own hotel branding?</summary><p>In Settings, enter your hotel name, address, phone number and PAN, then add a logo and payment QR. Print a sample statement to check the result.</p></details>
+<details><summary>Is it ready for official billing?</summary><p>Naamoq Hotels is in pilot testing. Its guest statements are for review. Continue using your authorized tax billing and government reporting processes.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="/mark.svg" alt="">naamoq<span>Hotels</span></a><a href="#product">Product</a><a href="https://naamoq-rnd.adventurepoke2.workers.dev">Practice hotel ↗</a><a href="https://naamoq-hotels.adventurepoke2.workers.dev">Staff login ↗</a></div></footer>
+<dialog aria-label="Enlarged product preview">
+ <div class="toolbar"><span>Practice hotel</span><button id="zoom">Zoom in</button><button id="close" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <div class="viewer" tabindex="0" role="region" aria-label="Product screenshot"></div>
+</dialog>
+</body></html>

@@ -1,0 +1,332 @@
+/* Naamoq navigation and property switcher */
+.languageTitle {display:none}
+body:has(dialog[open]) {overflow:hidden}
+.roomSheet,.roomList,.deskSummary {box-shadow:0 1px 2px #0f172a04}
+nav button.chosen {font-weight:600}
+#detail:not(.stay) {border-top:1px solid var(--line)}
+.app>main>header:not(.phoneHead)>span:first-child {margin-right:auto}
+.app>main>header:not(.phoneHead) .sync {order:-1}
+.sheetBody h2 {overflow-wrap:anywhere}
+@media screen and (max-width:800px) {
+  .app>aside>.logo,.app>aside>.property,.mobileWarning {display:none}
+  .app>aside {height:0}
+  .app>main>section,.staffApp>section {max-width:620px;padding:6px 16px 18px;margin:auto}
+  .app>main>header.phoneHead,.staffApp>header.phoneHead {
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;
+    margin:auto;max-width:620px;background:none;border:none;height:auto;padding:14px 16px 12px
+  }
+  .phoneHead .propertyMenu {background:none;border:0;padding:0;gap:10px;min-width:0;text-align:left}
+  .phoneHead .mark {width:36px;height:36px;display:grid;place-content:center;border-radius:10px;color:white;background:#111827;flex-shrink:0}
+  .phoneHead svg {display:block}
+  .phoneHead .mark svg {width:23px;height:23px}
+  .hotelLabel {display:block;min-width:0}
+  .hotelLabel>span {gap:5px;font-size:15px;color:#111827;letter-spacing:-.3px}
+  .hotelLabel b {font-weight:610;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hotelLabel svg {width:14px;height:14px;stroke-width:2}
+  .hotelLabel small {display:block;font-size:11px;line-height:1.4;margin-top:1px}
+  .phoneHead>.sync {font-size:11px;flex-shrink:0;background:transparent;gap:6px;padding-right:0}
+  .phonePreferences {display:grid;gap:17px;margin-top:14px}
+  .phonePreferences>span,.phonePreferences label,.phonePreferences .languageTitle {display:flex;font-size:14px;gap:8px;align-items:center}
+  .phonePreferences select {margin:0 0 0 auto;max-width:65%}
+  .phonePreferences button,.phonePreferences select {min-height:44px;font-size:15px}
+  .phonePreferences>button {width:100%}
+  .pageTitle {margin:8px 0 16px;align-items:center;flex-wrap:wrap}
+  .pageTitle .actions:empty {display:none}
+  .pageTitle h1,.staffApp h1 {font-size:22px;font-weight:650;letter-spacing:-.6px}
+  .app>aside nav {padding:5px 4px max(6px,env(safe-area-inset-bottom))}
+  .app>aside nav button {font-size:11px;min-height:56px;gap:5px;justify-content:flex-start;border-radius:12px}
+  .app>aside nav button.chosen {color:#2563eb;font-weight:600}
+  .app>aside nav button:active {background:#f1f5f9}
+  .deskSummary {padding:17px 18px;border-radius:16px}
+  .deskTop,.occupancyLine,.guestCounts,.roomTools {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .deskTop h1 {font-size:17px;font-weight:610;letter-spacing:-.35px}
+  .deskTop time {font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .occupancyLine {margin:15px 0 10px;justify-content:start;align-items:baseline;color:#64748b;font-size:13px}
+  .occupancyLine strong {font-size:27px;letter-spacing:-.7px;color:#111827;font-weight:610;line-height:1.1;font-variant-numeric:tabular-nums}
+  .occupancyLine strong span {font-size:19px;letter-spacing:-.5px;font-weight:500}
+  .occupancyLine b {margin-left:auto;font-weight:600;color:#2563eb;font-size:14px}
+  .deskSummary progress {appearance:none;border:none;height:6px;width:100%;display:block;background:#edf1f7;border-radius:12px;overflow:hidden}
+  .deskSummary progress::-webkit-progress-bar {background:#edf1f7}
+  .deskSummary progress::-webkit-progress-value {background:#2563eb;border-radius:10px}
+  .deskSummary progress::-moz-progress-bar {background:#2563eb}
+  .guestCounts {margin-top:10px;color:#64748b;font-size:12px}
+  .guestCounts b {color:#172135;font-weight:600;font-size:13px}
+  .deskSummary .actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .deskSummary button {padding:9px 6px;min-height:44px;gap:6px;font-size:13px;line-height:1.3}
+  .deskSummary .primary {order:-1}
+  .roomTools {margin:14px 0 6px;gap:0}
+  .roomTools h2 {font-size:17px;font-weight:620;margin-right:auto}
+  .roomTools button {width:42px;height:42px;padding:0;border:none;background:none;color:#475569}
+  .roomTools button svg {width:19px;height:19px}
+  .roomTools button.applied,.roomTools button[aria-expanded=true] {background:#e7efff;color:#2563eb}
+  .phoneSearch {max-width:none;width:100%;margin:0 0 10px;font-size:15px;border-radius:12px}
+  .phoneSearch input {width:100%;min-height:44px}
+  .removeFilter {margin-bottom:8px;border:0;background:#e8efff;color:#1e4fac}
+  .roomList {border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;padding:0 15px}
+  .roomList .room {padding:13px 0;display:grid;grid-template-columns:46px minmax(0,1fr) auto 16px;gap:10px;align-items:center;width:100%;min-height:72px;border:0;border-radius:0;box-shadow:none}
+  .roomList .room+.room {border-top:1px solid #edf0f4}
+  .roomList .room:active {background:#f7f9fc}
+  .roomList .room:focus-visible {outline-offset:-2px}
+  .roomList .room strong {font-family:inherit;font-weight:620;letter-spacing:-.3px;font-size:17px;overflow-wrap:anywhere}
+  .roomPerson {min-width:0}
+  .roomPerson b {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:550}
+  .roomList .room small {margin:2px 0 0;display:block;font-size:12px;overflow-wrap:anywhere}
+  .roomList .badge {font-size:11px;padding:4px 7px;font-weight:500;gap:5px}
+  .roomList .room>svg {width:16px;height:16px;color:#94a3b8}
+  .roomList>p {text-align:center;padding:12px}
+  dialog.phoneSheet {margin:auto auto 0;max-height:88dvh;max-width:540px;width:100%;padding:0;border-radius:22px 22px 0 0;overscroll-behavior:contain}
+  .sheetBody {padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+  .sheetBody>.title {display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap}
+  .sheetBody>.title h2 {font-size:19px}
+  .sheetBody>.title button {border:0;width:42px;height:42px;background:#f6f7f9;border-radius:50%}
+  .sheetList {margin-top:10px}
+  .sheetList button {border:0;border-radius:0;width:100%;font-size:15px;min-height:54px;gap:12px;padding:12px 4px;justify-content:flex-start}
+  .sheetList button+button {border-top:1px solid #edf0f4}
+  .sheetList button>:last-child {margin-left:auto;color:#64748b}
+  .sheetList button i {background:var(--fg,#64748b);height:8px;width:8px;border-radius:50%}
+  .sheetList button[aria-pressed=true] {color:#2563eb;font-weight:650}
+  .sheetBody #detail:not(.stay) {border:0;box-shadow:none;margin:8px 0;max-width:none}
+  .sheetBody #detail .title h2 {display:none}
+  .sheetBody #detail .hills {display:none}
+  .sheetBody #detail .pad {padding:0}
+  .sheetBody #detail .badge {font-size:12px}
+  .sheetBody #detail button {min-height:46px;font-size:15px}
+  .sheetBody #detail small {font-size:14px}
+}
+@media screen and (max-width:370px) {
+  .app>main>section,.app>main>header.phoneHead,.staffApp>section {padding-inline:12px}
+  .deskSummary {padding:14px}
+  .roomList {padding-inline:12px}
+  .roomList .room {gap:7px;grid-template-columns:38px minmax(0,1fr) auto 13px}
+  .roomList .room strong {font-size:16px}
+  .roomList .badge {font-size:10.5px;padding:4px 6px}
+  .deskSummary button {font-size:12px}
+  .deskSummary button:not(.primary) svg {display:none}
+  .app>aside nav button {font-size:10px}
+}
+@media screen and (max-width:800px){
+  .app:has(.pocket)>main>header.phoneHead {display:none}
+}
+
+
+/* Shared work surfaces */
+article,.auth article {border-radius:16px}
+.app nav button {font-weight:500}
+.app nav button.chosen {font-weight:600}
+.board>div,.board>div:nth-child(2),.board>div:nth-child(3) {border-radius:15px;border:1px solid var(--line);background:#fff}
+.board>div>.title b {color:#2458af;background:#edf3ff;font-size:13px;font-weight:600;min-width:28px;padding:4px 8px;text-align:center;border-radius:9px}
+.board>div:nth-child(2)>.title b {color:#a35c07;background:#fff6e8}
+.board>div:nth-child(3)>.title b {color:#087250;background:#e9f8f0}
+.board article {box-shadow:none;background:#f9fafb;border-color:#edf0f3}
+.board article .title {flex-wrap:wrap}
+.board .title h2,.taskList h2 {font-size:16px;font-weight:600}
+.planner .current {background:#1f2937}
+.planner th:first-child {background:#f8fafc}
+.planner td button {border-radius:9px}
+.auth .hills {display:none}
+.auth .pad {padding:20px 24px 26px}
+.auth article {border:1px solid var(--line)}
+.auth .title {gap:10px}
+.auth .pad input,.auth .pad select {font-size:14px}
+.auth h2 {font-size:21px;margin-top:10px}
+.auth .title select {max-width:45%}
+.auth .logo {font-size:21px}
+dialog {color:#111827}
+dialog::backdrop {background:#0f172a5c}
+dialog .title {gap:10px;flex-wrap:wrap}
+dialog input,dialog select,dialog textarea {max-width:100%;min-width:0}
+dialog .title>button[aria-label],.sheetBody>.title>button {flex-shrink:0}
+dialog fieldset {border-color:var(--line);border-radius:14px}
+dialog legend {color:#1f2937;font-weight:600}
+.taskList .stack {display:grid;grid-template-columns:1fr 1.4fr}
+.taskList article>p {padding:0;margin:3px 0 14px}
+.taskList form {display:grid;gap:10px}
+.cashier article,.reports article,.app .setup {border-color:var(--line)}
+.cashier h2,.reports>h2 {margin:18px 0 10px}
+.recordList {display:none}
+@media screen and (max-width:800px) {
+  .phoneHead .sheetBody .title {display:flex;justify-content:space-between}
+  .phoneHead .sheetBody .title button {margin:0}
+  .phoneHead .sheetBody .title svg {display:block}
+  .phoneHead .phonePreferences>span {flex-wrap:wrap}
+  .phonePreferences>label {margin:0}
+  .app>main>section:not(:has(.pocket)),.staffApp>section {font-size:14px}
+  .app>main>section .pageTitle button,.staffApp>section button {min-height:42px}
+  .app>main>section .pageTitle button {border-radius:11px}
+  .app>main>section p,.staffApp>section p {font-size:13px}
+  .app>main>section .pad:not(.pocket .pad),.staffApp .pad {padding:16px}
+  .app .sheetBody #detail .pad {padding:0}
+  .auth .pad {padding:12px 18px 22px}
+  .auth .title {flex-wrap:nowrap}
+  .auth .pad .logo {font-size:19px;gap:6px;letter-spacing:-.8px}
+  .auth h2 {font-size:19px}
+  .auth .title select {padding:6px}
+  .auth .logo span {height:32px;width:32px}
+  .staffApp h1 {margin:6px 0 16px}
+  .staffApp .board,.app .board,.taskList {display:grid;grid-template-columns:1fr;gap:12px}
+  .board>div {padding:14px 16px}
+  .board>div:not(:has(article)) {background:white}
+  .board .title {flex-wrap:wrap}
+  .board article button {min-height:44px}
+  .taskList .stack {margin-top:2px}
+  .taskList .stack button {min-height:42px}
+  .taskList form {grid-template-columns:1fr 1fr}
+  .taskList form label {min-width:0}
+  .taskList form .stack {grid-column:1/-1}
+  .recordTable {display:none}
+  .recordList {display:block;padding:0 15px}
+  .recordList details+details {border-top:1px solid #edf0f4}
+  .recordList summary,.calendarFold>summary {display:flex;align-items:center;gap:12px;list-style:none;padding:14px 0;min-height:56px;color:#111827}
+  .recordList summary::-webkit-details-marker,.calendarFold>summary::-webkit-details-marker {display:none}
+  .recordList summary>span:first-child {margin-right:auto;min-width:0}
+  .recordList summary b {display:block;font-weight:580;font-size:15px;overflow-wrap:anywhere}
+  .recordList summary small {font-size:12px;color:#64748b;margin-top:3px}
+  .recordList .recordValue {font-size:14px;font-weight:550;text-align:right;max-width:46%;overflow-wrap:anywhere}
+  .recordList .recordValue small {display:block;margin:0 0 2px;font-weight:400}
+  .recordList summary svg,.calendarFold summary svg:last-child {color:#8190a5;width:17px}
+  .recordList details[open] summary svg {transform:rotate(180deg)}
+  .recordDetails {padding:2px 0 15px}
+  .recordPair {display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;color:#64748b}
+  .recordPair b {font-weight:500;color:#1f2937;text-align:right;overflow-wrap:anywhere;max-width:64%}
+  .recordAction {padding-top:10px;display:flex;gap:8px}
+  .recordAction .actions {width:100%;align-items:center;gap:8px}
+  .recordAction input {flex:1;min-width:60px;max-width:100%;width:80px}
+  .recordAction button {flex:1;min-height:42px}
+  .calendarFold {background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+  .calendarFold>summary {padding:12px 16px;font-weight:550}
+  .calendarFold>summary svg:last-child {margin-left:auto}
+  .calendarFold[open]>summary svg:last-child {transform:rotate(90deg)}
+  .calendarFold .planner {margin:0;border:0}
+  .calendarFold .planner .actions {display:grid;grid-template-columns:36px minmax(0,1fr) 36px auto;padding:6px 10px 12px;gap:4px}
+  .calendarFold .planner .actions>svg,.calendarFold .planner .actions>b {display:none}
+  .calendarFold .planner .actions button {padding-inline:5px}
+  .calendarFold .planner input {width:100%;min-width:0;padding-inline:4px}
+  .app[data-page=register] .tools {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tools .search {grid-column:1/-1;max-width:none;height:43px}
+  .tools label {min-width:0}
+  .tools .search input,.tools input[type=date] {width:100%}
+  .tools button {min-height:42px}
+  .tools button:last-child {grid-column:1/-1}
+  .app[data-page=register] section>p {font-size:12px}
+  .serviceDesk .menu {grid-template-columns:1fr 1fr;margin:0;gap:10px}
+  .serviceDesk .menu button {min-height:98px;padding:13px;position:relative;overflow-wrap:anywhere}
+  .serviceDesk .menu button h2 {font-size:15px;font-weight:580}
+  .serviceDesk .menu .foot {border:0;margin-top:8px;padding:0;font-size:14px}
+  .serviceDesk .menu .foot svg {color:#2563eb;height:18px;width:18px}
+  .serviceDesk .menu small {margin-top:2px}
+  .serviceDesk article {grid-row:1}
+  .serviceDesk article select {width:100%;max-width:100%}
+  .serviceDesk article h2 {font-size:16px;margin-bottom:8px}
+  .serviceDesk .primary {width:100%;min-height:44px}
+  .inventory .title,.reports .title,.setup .actions,.cashier .actions {flex-wrap:wrap}
+  .setup .recordList {padding:0}
+  .setup .actions:not(.recordAction .actions),.inventory form.actions,.cashier form.actions {display:grid;grid-template-columns:1fr;gap:12px}
+  .setup .actions label,.inventory form label,.setup input,.setup select,.inventory form input,.cashier .actions label,.cashier .actions input,.cashier .actions select {min-width:0;width:100%;max-width:100%}
+  .setup .actions button,.inventory form button,.cashier .actions button {min-height:43px}
+  .setup .share {align-items:start;gap:12px;padding-bottom:14px}
+  .setup .share>div {min-width:0}
+  .setup .share p {font-size:12px}
+  .setup .share h2 {font-size:15px}
+  .setup h2 {margin-bottom:8px}
+  .setup>p {padding:0}
+  .setup>.line {flex-wrap:wrap}
+  .setup>.line b {overflow-wrap:anywhere}
+  .archive {margin:8px 0 18px}
+  .archive p {padding:0}
+  .inventory summary {min-height:44px;font-size:14px;font-weight:500}
+  .cashier>.title {display:grid;grid-template-columns:1fr auto}
+  .cashier>.title>b {grid-row:2;grid-column:1/-1;font-size:16px;overflow-wrap:anywhere}
+  .cashier>.title input {min-width:0;width:100%}
+  .cashier article.actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cashier article.actions b {grid-column:1/-1}
+  .reports>.title {flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:14px}
+  .reports>.title>p {margin:0;font-size:12px}
+  .reports .title h2 {font-size:16px;overflow-wrap:anywhere;min-width:0}
+  .reports .title button {flex-shrink:0}
+  .period .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .period .actions label,.period .actions input {min-width:0;width:100%}
+  .period .actions button {grid-column:1/-1}
+  .period .totals {display:grid;grid-template-columns:1fr;gap:8px}
+  .period .totals>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .period .totals b {font-weight:600;font-size:15px;overflow-wrap:anywhere}
+  .period table {min-width:0;table-layout:fixed}
+  .period tr>:first-child {width:28%}
+  .period td,.period th {white-space:normal;padding:9px 3px;font-size:11px;overflow-wrap:anywhere}
+  dialog.entryDialog {width:100%;max-width:560px;margin:auto auto 0;padding:0 16px 20px;max-height:92dvh;border-radius:20px 20px 0 0;overscroll-behavior:contain}
+  dialog.entryDialog>.title {position:sticky;top:0;z-index:2;flex-wrap:nowrap;background:white;padding:15px 0 10px}
+  dialog.entryDialog>.title h2 {font-size:18px;font-weight:600}
+  dialog.entryDialog>.title button {width:40px;height:40px;background:#f6f7f9;border:0;border-radius:50%}
+  .entryDialog>p {margin-top:0;font-size:12px}
+  .entryDialog form.stack>.inputs>label:first-child {grid-column:1/-1}
+  .entryDialog fieldset {padding:12px;min-width:0;margin:4px 0}
+  .entryDialog .inputs {gap:12px}
+  .entryDialog .inputs label {min-width:0}
+  .entryDialog .inputs input,.entryDialog .inputs select {width:100%;padding-inline:8px;min-height:42px}
+  .entryDialog .check input {width:18px;min-height:18px}
+  .entryDialog .primary {min-height:44px}
+  .entryDialog .inputs .check {grid-column:1/-1}
+}
+@media screen and (max-width:370px){
+  .entryDialog fieldset .inputs {grid-template-columns:1fr}
+  .entryDialog .inputs input[type=date] {font-size:12px;padding-inline:4px}
+  .roomPay button {line-height:1.3}
+}
+@media print {.recordList,.calendarFold>summary,.phoneHead {display:none!important}}
+
+
+@media screen and (max-width:800px) {
+  .entryDialog form>.inputs>label:first-child {grid-column:1/-1}
+  .app[data-page=register] section>.search {width:100%;max-width:none;font-size:15px}
+  .app[data-page=register] section>.search input {width:100%;min-height:44px}
+  .phoneGroup {border:1px solid var(--line);background:white;border-radius:12px;padding:0 14px;margin:12px 0 16px}
+  .phoneGroup[open] {padding-bottom:14px}
+  .phoneGroup>summary,.setup>.phoneGroup>summary,.setup>.archive>summary {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;color:#182437;
+    font-size:14px;font-weight:550;list-style:none
+  }
+  .phoneGroup>summary::-webkit-details-marker,.setup>.archive>summary::-webkit-details-marker {display:none}
+  .phoneGroup>summary svg {color:#64748b}
+  .phoneGroup[open]>summary svg {transform:rotate(180deg)}
+  .phoneGroup p {font-size:12px;overflow-wrap:anywhere}
+  .phoneGroup .actions {padding-top:8px}
+  .setup>.phoneGroup,.setup>.archive {padding:0;margin:0;border:0;border-radius:0}
+  .setup>.phoneGroup+details,.setup>.archive+details {border-top:1px solid var(--line)}
+  .setup>.archive>summary:after {content:"";width:7px;height:7px;border-bottom:1.5px solid #64748b;border-right:1.5px solid #64748b;transform:rotate(45deg);margin-right:6px}
+  .setup>.archive[open]>summary:after {transform:rotate(225deg)}
+  .setup>.archive form {padding-bottom:14px}
+  .setup .phoneGroup .line {flex-wrap:wrap}
+  .setup .phoneGroup .line b {overflow-wrap:anywhere}
+  .setup .phoneGroup .share {border:0;margin:0}
+  .setup .share p {margin-top:4px}
+  .roomSettings hr {margin-bottom:0}
+  .roomSettings>p {margin-top:4px}
+  .registerHint {display:flex;align-items:center;gap:8px}
+  .stockList .recordValue small:first-letter {text-transform:uppercase}
+  .serviceDesk article select {margin-bottom:0}
+  .serviceDesk .line {flex-wrap:wrap}
+  .app .recordList .recordDetails form input {width:80px}
+  .app .recordList .recordDetails form {display:flex;flex-wrap:wrap}
+  .recordAction .actions button {min-width:fit-content}
+}
+@media screen and (min-width:801px) {
+  .overview strong,.room strong,.line b,.periodRow b,.checkoutCard strong {font-family:inherit;font-variant-numeric:tabular-nums}
+  .overview strong {font-weight:580}
+  .desk .room strong {font-weight:620;font-size:21px}
+  .desk .room .foot {border:0;margin-top:14px;padding-top:0;font-size:14px;overflow-wrap:anywhere}
+  .desk .room .foot svg:not(:last-child),.desk .room small svg {display:none}
+  .desk .room {min-height:116px}
+  .line b {font-weight:560;letter-spacing:-.2px}
+  .setup .actions label,.property div {min-width:0}
+  .property div b {overflow-wrap:anywhere}
+  .desk #detail:not(.stay) .pad {padding:18px}
+}
+
+
+html[data-rnd] .installDemo {display:flex;flex-shrink:0;align-items:center;gap:6px;color:#fff;background:#111827;border:0;border-radius:10px;font-size:13px;min-height:40px;padding:9px 13px}
+.installDemo svg {width:16px;height:16px}
+.installHelp {max-width:min(400px,92vw);color:#111827;text-align:left;padding:20px}
+.installHelp p {color:#1f2937;font-size:15px;line-height:1.6}
+.installHelp small {margin-top:12px;line-height:1.6}
+html[data-rnd] .installHelp button {margin:0;min-height:40px}
+@media(display-mode:standalone){html[data-rnd] .installDemo{display:none}}
+

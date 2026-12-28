@@ -1,0 +1,2 @@
+const sharp=require('../hotel/node_modules/sharp')
+;(async()=>{let files=['home-1366','home-768','product-1440','offline-1440','about-1440','pricing-1440','faq-1440','end-1440']; const composite=await Promise.all(files.map(async(n,i)=>({input:await sharp('evidence/'+n+'.png').resize(600,380,{fit:'contain',background:'#777'}).toBuffer(),top:Math.floor(i/2)*380,left:i%2*600})));await sharp({create:{width:1200,height:1520,channels:3,background:'white'}}).composite(composite).png().toFile('evidence/sheet.png')})()

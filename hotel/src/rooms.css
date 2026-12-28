@@ -1,0 +1,357 @@
+.more {
+  display: none;
+}
+.openStay {
+  width: 100%;
+}
+.stay#detail {
+  max-width: 1140px;
+  margin: auto;
+  width: 100%;
+}
+.stay {
+  color: #111827;
+  --line: #e5e7eb;
+  --muted: #64748b;
+}
+.stay .return {
+  background: transparent;
+  padding: 6px 0;
+  border: none;
+  color: #536579;
+}
+.stayHead,
+.identity,
+.stay h2,
+.event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stayHead {
+  margin: 18px 0 24px;
+}
+.stayHead h1 {
+  line-height: 1.1;
+}
+.roomIcon,
+.identity > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background: #111827;
+  border-radius: 12px;
+  color: white;
+}
+.roomIcon svg {
+  width: 27px;
+  height: 27px;
+}
+.stayHead button,
+.identity > small {
+  margin-left: auto;
+}
+.stayGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 36%);
+  gap: 22px;
+  align-items: start;
+}
+.stayLeft {
+  min-width: 0;
+}
+.stayLeft article {
+  margin-bottom: 16px;
+}
+.periodRow {
+  padding: 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.periodRow b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  margin-top: 4px;
+}
+.periodRow > svg {
+  color: #94a3b8;
+}
+.periodRow > div:last-child {
+  border-left: 1px solid var(--line);
+  padding: 0 15px 0 24px;
+}
+.stay .privacy {
+  margin: 3px 0 12px;
+  color: #2563eb;
+  padding: 3px 0;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+}
+.guestBox {
+  padding: 20px;
+}
+.identity h3 {
+  margin: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.identity > div {
+  min-width: 0;
+}
+.identity > span {
+  background: #ecf2fe;
+  color: #2563eb;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.guestBox dl {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.guestBox dt {
+  font-size: 12px;
+  color: #64748b;
+}
+.guestBox dd {
+  margin: 3px 0 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.guestNotes,
+.forecast {
+  padding: 12px 14px;
+  margin-top: 16px;
+  background: #f6f7f9;
+  border-radius: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guestNotes b {
+  font-size: 12px;
+  color: #64748b;
+}
+.guestNotes div {
+  margin-top: 5px;
+}
+.event {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.event small {
+  flex-shrink: 0;
+}
+.checkoutCard {
+  position: sticky;
+  top: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.checkoutCard strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.checkoutCard .line span {
+  overflow-wrap: anywhere;
+}
+.checkoutCard .line b {
+  flex-shrink: 0;
+}
+.checkoutCard p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.forecast .line {
+  margin: 5px 0;
+}
+.stay .primary {
+  background: #111827;
+  border-color: #111827;
+}
+.notes {
+  display: block;
+  margin-top: 14px;
+}
+.notes textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: inherit;
+}
+@media (max-width: 1120px) {
+  .guestBox dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stayGrid {
+    gap: 12px;
+  }
+  .periodRow {
+    padding: 12px;
+  }
+  .periodRow b {
+    font-size: 14px;
+  }
+  .periodRow > div:last-child {
+    padding: 0 4px 0 10px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    background: #f6f7f9;
+  }
+  .app > aside {
+    overflow: visible;
+  }
+  .app > aside .logo {
+    font-size: 21px;
+  }
+  .app > aside .logo span {
+    background: #111827;
+  }
+  .app > aside nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: white;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid #e5e7eb;
+    padding: 5px 4px max(6px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px #182d3606;
+  }
+  .app > aside nav button {
+    font-size: 11px;
+    text-align: center;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 1px;
+    gap: 4px;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .app > aside nav button.chosen {
+    background: #eef4ff;
+    color: #2563eb;
+  }
+  .app > aside nav:not(.expanded) button:nth-child(n + 5):not(.more) {
+    display: none;
+  }
+  .app > aside nav.expanded {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    box-shadow: 0 -10px 60px #0f172a26;
+  }
+  .app > aside nav.expanded .more {
+    background: #e5e7eb;
+  }
+  .app > main {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  .app [role="status"] {
+    bottom: 105px;
+  }
+  .stayGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .stayLeft,
+  .checkoutCard {
+    width: 100%;
+  }
+  .checkoutCard {
+    position: static;
+  }
+  .stayHead {
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .stayHead h1 {
+    font-size: 20px;
+  }
+  .stayHead button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .roomIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .guestBox {
+    padding: 14px;
+  }
+  .guestBox dl {
+    gap: 12px;
+  }
+  .periodRow small {
+    font-size: 11px;
+  }
+  .periodRow small svg {
+    display: none;
+  }
+  .event {
+    flex-wrap: wrap;
+  }
+  .stayHead small {
+    font-size: 11px;
+  }
+}
+@media print {
+  .guestBox,
+  .guestNotes,
+  .privacy,
+  .event {
+    display: none !important;
+  }
+  .stayGrid {
+    display: block;
+  }
+  .checkoutCard {
+    position: static;
+  }
+}
+.receiptBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #e3f4ef;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.receiptBar b {
+  margin-right: auto;
+}
+@media (max-width: 800px) {
+  .app > aside nav.limited {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .app:has(.stay) [role="status"] {
+    top: 12px;
+    bottom: auto;
+    z-index: 22;
+    pointer-events: none;
+  }
+}

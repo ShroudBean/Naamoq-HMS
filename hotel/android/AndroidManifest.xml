@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.naamoq.hms.rnd">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+  <application android:label="Naamoq R&amp;D" android:icon="@drawable/launcher"
+    android:allowBackup="false" android:usesCleartextTraffic="false"
+    android:theme="@android:style/Theme.Material.Light.NoActionBar"
+    android:enableOnBackInvokedCallback="false" android:hardwareAccelerated="true">
+    <activity android:name=".DeskActivity" android:exported="true" android:launchMode="singleTop"
+      android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

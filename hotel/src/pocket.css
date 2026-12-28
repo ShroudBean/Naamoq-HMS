@@ -1,0 +1,55 @@
+/* Single room on a phone. Return to the overview for global navigation. */
+.app:has(.pocket) > aside,
+.app:has(.pocket) > main > header {display:none}
+.app:has(.pocket) > main > section {padding:0 16px 24px}
+.app:has(.pocket) > main {padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.pocket {max-width:560px;margin:auto;font-size:15px}
+.pocket .roomBar {display:flex;align-items:center;gap:10px;min-height:76px}
+.pocket .roomBar button {border:0;background:none;width:44px;height:44px;flex-shrink:0;padding:0;margin-left:-10px}
+.pocket .roomBar button svg {width:22px;height:22px}
+.pocket .roomBar h1 {font-size:21px;font-weight:650;line-height:1.3;overflow-wrap:anywhere;margin:0}
+.pocket .roomBar .badge {margin-left:auto;font-size:12px;padding:5px 9px;flex-shrink:0}
+.pocket .sync {margin-bottom:12px}
+.roomSheet {background:white;border:1px solid #e7e9ef;border-radius:16px;padding:0 18px;margin-bottom:16px}
+.roomSheet> * + * {border-top:1px solid #edf0f4}
+.roomSheet summary,.roomSheet.choices>button {display:flex;align-items:center;gap:14px;width:100%;min-height:56px;font-size:15px;font-weight:500;list-style:none;text-align:left;justify-content:flex-start;padding:12px 0;color:#1b273a}
+.roomSheet summary::-webkit-details-marker {display:none}
+.roomSheet summary svg,.roomSheet.choices>button svg {width:19px;height:19px;color:#536680;flex-shrink:0}
+.roomSheet.choices>button {border:0;border-radius:0;background:none}
+.roomSheet.choices>button+button {border-top:1px solid #edf0f4}
+.roomSheet summary svg:last-child,.roomSheet.choices>button svg:last-child {margin-left:auto;color:#8996a8;width:17px;height:17px}
+.roomSheet details[open]>summary svg:last-child {transform:rotate(180deg)}
+.roomSheet .peopleSheet summary {padding:22px 0}
+.roomSheet .initial {display:grid;place-items:center;border-radius:50%;width:44px;height:44px;background:#eaf1ff;color:#2358b6;font-weight:600;font-size:19px;flex-shrink:0}
+.roomSheet .lead {min-width:0}
+.roomSheet .lead b {font-weight:620;display:block;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.roomSheet .lead small,.roomPay small {display:block;font-size:13px;color:#64748b;margin-top:3px;font-weight:400}
+.roomSheet .datesSheet summary {font-size:14px;color:#475569;font-weight:450}
+.roomSheet .datesSheet p {margin:4px 0 12px}
+.roomSheet .periodRow {padding:8px 0 18px;border:none;box-shadow:none;gap:5px;flex-wrap:wrap}
+.roomSheet .periodRow b {font-size:13px}
+.roomSheet .title {flex-wrap:wrap}
+.roomSheet .guestBox {padding:14px 0 18px;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
+.roomSheet .guestBox .identity>span {display:none}
+.roomSheet .guestBox dl {margin-top:8px;padding-top:4px;border:0}
+.roomSheet .guestBox .identity {gap:6px}
+.roomSheet .guestBox .identity h3 {font-size:15px}
+.roomSheet .billBody {padding:0 0 12px;overflow-wrap:anywhere;font-size:14px}
+.roomSheet .billBody .line b {flex-shrink:0;max-width:50%}
+.roomSheet .billBody p {font-size:12px}
+.roomSheet .pad {padding:6px 0 14px;border:0;box-shadow:none}
+.roomSheet .pad h2 {display:none}
+.roomPay {background:white;border-top:1px solid #e5e7eb;padding:14px 18px calc(14px + env(safe-area-inset-bottom));position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:10}
+.roomPay>div {min-width:0}
+.roomPay small {margin:0 0 3px;font-size:12px}
+.roomPay strong {display:block;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.6px;overflow-wrap:anywhere}
+.roomPay button.primary {flex-shrink:0;max-width:48%;min-height:48px;font-size:15px;gap:8px;padding:10px 18px;border-radius:12px}
+@media(max-width:370px){
+ .app:has(.pocket)>main>section{padding-left:12px;padding-right:12px}
+ .roomSheet {padding:0 14px}
+ .roomSheet summary,.roomSheet.choices>button {gap:10px}
+ .roomPay {padding-left:14px;padding-right:14px;gap:10px}
+ .roomPay button.primary {padding:10px 14px}
+}
+@media print{.pocket .roomPay{position:static}}
+

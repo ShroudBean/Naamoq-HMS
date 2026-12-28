@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naamoq · Compare homepages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#132e27;font:15px system-ui}header,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{position:sticky;top:0;background:#f6f6f3;z-index:1;border-bottom:1px solid #d6dfd6;padding:14px 3vw}h1{font-size:20px;letter-spacing:-.6px;margin:0}button,a{font:inherit;color:inherit;font-weight:500}button{background:none;border:none;border-radius:30px;cursor:pointer;padding:10px 16px;min-height:44px}button[aria-pressed=true]{background:#132e27;color:white}a{text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}main{max-width:3000px;padding:0 2vw 20px;margin:auto}main.phone{max-width:850px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vw}img{display:block;width:100%;border:1px solid #d9ded8}p{color:#436159;font-size:14px;margin:24px 0 12px}section>div>div{font-size:15px;line-height:1.5;padding:0 0 10px;font-weight:600}#enlarge{border:1px solid #93a09a}main.large{max-width:none;overflow:auto}main.large section{grid-template-columns:repeat(2,1440px);width:max-content}main.phone.large section{grid-template-columns:repeat(2,375px)}
+@media(max-width:800px){header{font-size:13px;justify-content:center;padding:8px 0;gap:4px}h1{display:none}.links{gap:12px}button{padding-inline:12px}p{font-size:13px}main{padding:0 10px 10px}section>div>div{font-size:13px}}
+</style></head>
+<body><header><h1>Naamoq Hotels</h1><div><button id="desktop">Desktop</button><button id="phone">Phone</button><button id="enlarge" aria-pressed="false">Actual size</button></div><div class="links"><a href="https://naamoq-ilam-82c9.azurewebsites.net/" target="_blank" rel="noopener noreferrer">Open original ↗</a><a href="https://naamoq-lodge-82c9.azurewebsites.net/" target="_blank" rel="noopener noreferrer">Open redesign ↗</a></div></header>
+<main><p id="info"></p><section><div><div>Original · Ilam</div><img alt="Current Naamoq homepage"></div><div><div>Redesign · Lodge</div><img alt="Redesigned Naamoq homepage"></div></section></main>
+<script>
+const images=/*images*/,main=document.querySelector('main')
+function set(phone){
+ const width=phone?375:1440
+ main.classList.toggle('phone',phone)
+ document.querySelectorAll('img').forEach((img,i)=>img.src=images[width][i])
+ document.querySelector('#phone').setAttribute('aria-pressed',phone)
+ document.querySelector('#desktop').setAttribute('aria-pressed',!phone)
+ document.querySelector('#info').textContent='Full-page screenshots at '+width+' pixels wide. Open either site to try its controls.'
+ main.scrollLeft=0
+ scrollTo(0,0)
+}
+document.querySelector('#desktop').onclick=()=>set(false)
+document.querySelector('#phone').onclick=()=>set(true)
+document.querySelector('#enlarge').onclick=e=>{const on=main.classList.toggle('large');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Fit both':'Actual size'}
+set(innerWidth<980)
+</script></body></html>

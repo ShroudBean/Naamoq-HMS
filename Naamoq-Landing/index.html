@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef1f8">
+<meta name="description" content="Explore Naamoq hotel management software for Nepal. Take a 3D tour from the front desk to guest rooms, café and checkout, then try a practice hotel.">
+<title>Naamoq — Hotel management for Nepal</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" as="image" href="/hotel-0.webp">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+</svg>
+<header>
+<a class="brand" href="#hotel" aria-label="Naamoq home"><img src="/mark.svg" width="42" height="42" alt="">naamoq</a>
+<nav aria-label="Main">
+<button id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+<a class="pill dark" href="https://naamoq-compare-82c9.azurewebsites.net/redesign/" target="_blank" rel="noopener noreferrer">Try demo <svg><use href="#jump"/></svg></a>
+<button class="pill" id="menu" aria-expanded="false" aria-controls="links" hidden><span>Menu</span><i></i></button>
+</nav>
+</header>
+<div id="links" hidden>
+<a href="#hotel"><span>01</span>Overview</a>
+<a href="#lobby"><span>02</span>Front desk</a>
+<a href="#rooms"><span>03</span>Guest rooms</a>
+<a href="#cafe"><span>04</span>Food & inventory</a>
+<a href="#checkout"><span>05</span>Checkout</a>
+</div>
+<main>
+<div class="visual" hidden>
+<img id="poster" src="/hotel-0.webp" fetchpriority="high" alt="Architectural model of a boutique hotel with a rooftop pool">
+<canvas aria-label="Interactive 3D hotel. Drag horizontally or use the left and right arrow keys to rotate. Press Home to reset." tabindex="0"></canvas>
+</div>
+<section id="hotel" aria-labelledby="start">
+<div class="copy">
+<div class="kicker"><span></span>Hotel management for Nepal</div>
+<h1 id="start">Your hotel,<br>in sync<em>.</em></h1>
+<p>Manage rooms, meals and bills in one place. Keep working even when the Wi-Fi goes out.</p>
+<a class="pill primary" href="#lobby">Explore the hotel <svg><use href="#down"/></svg></a>
+</div><img class="still" src="/hotel-0.webp" alt="A white hotel with a blue rooftop sign, terrace and pool">
+</section>
+<section id="lobby" aria-labelledby="arrival">
+<div class="copy">
+<div class="kicker"><span></span>Ground floor &nbsp; / &nbsp; Front desk</div>
+<h2 id="arrival">A warm<br>welcome<em>.</em></h2>
+<p>Find a reservation, register your guests and collect signatures at check-in. Switch between English, Nepali and Roman Nepali.</p>
+<a class="pill primary" href="#rooms">Visit the rooms <svg><use href="#down"/></svg></a>
+</div><img class="still" loading="lazy" src="/hotel-1.webp" alt="Reception counter, luggage and lounge seating">
+</section>
+<section id="rooms" aria-labelledby="stay">
+<div class="copy">
+<div class="kicker"><span></span>First floor &nbsp; / &nbsp; Rooms</div>
+<h2 id="stay">Every room,<br>in view<em>.</em></h2>
+<p>See which rooms are occupied, reserved or ready. Move a guest, extend a stay or mark a room clean before the next arrival.</p>
+<a class="pill primary" href="#cafe">Up to the café <svg><use href="#down"/></svg></a>
+</div><img class="still" loading="lazy" src="/hotel-2.webp" alt="A double and a twin room seen from above">
+</section>
+<section id="cafe" aria-labelledby="food">
+<div class="copy">
+<div class="kicker"><span></span>Second floor &nbsp; / &nbsp; Food & inventory</div>
+<h2 id="food">Table to<br>room<em>.</em></h2>
+<p>Send an order to the kitchen, add it to the guest’s bill and update stock as you go. Even the last cup of tea is accounted for.</p>
+<a class="pill primary" href="#checkout">Go to checkout <svg><use href="#down"/></svg></a>
+</div><img class="still" loading="lazy" src="/hotel-3.webp" alt="Dining tables and a café counter">
+</section>
+<section id="checkout" aria-labelledby="bill">
+<div class="copy">
+<div class="kicker"><span></span>Checkout &nbsp; / &nbsp; Billing</div>
+<h2 id="bill">One stay,<br>one bill<em>.</em></h2>
+<p>Review room charges, meals and deposits together. Confirm the balance and print an itemized statement.</p>
+<a class="pill primary" target="_blank" rel="noopener noreferrer" href="https://naamoq-compare-82c9.azurewebsites.net/redesign/">Try the front desk <svg><use href="#jump"/></svg></a>
+<small>Practice hotel · Use fictional guests only</small>
+</div><img class="still" loading="lazy" src="/hotel-4.webp" alt="The full Naamoq hotel model">
+</section>
+</main>
+<footer hidden>
+<div class="counter"><span id="count">01</span><div class="track"><i></i></div><span>05</span></div>
+<button id="drag" hidden aria-label="Rotate hotel"><svg viewBox="0 0 36 22"><path d="M5 10c1-8 26-8 26 0s-25 9-26 0m-3 4 3-4 4 3"/></svg>Drag to rotate</button>
+<div class="step"><button id="back" aria-label="Previous chapter"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="Next chapter"><svg><use href="#arrow"/></svg></button></div>
+</footer>
+<script type="module" src="/main.js"></script>
+</body></html>

@@ -1,0 +1,181 @@
+/* Naamoq • staff and practice desk. Keep all visual overrides out of print. */
+.titleGlyph{display:none}
+@media screen{
+:root{--ink:#102740;--sea:#006e68;--blue:#23548b;--line:#d8e3ed;--muted:#506580;--accent:var(--sea);--paper:#fff;--shadow:0 4px 14px #102f4b08,0 1px 2px #102f4b06;--scene:linear-gradient(102deg,#102a4a 0%,#134368 46%,#0d707d 100%);background:#eef4f9;color:var(--ink)}
+body,.app,.staffApp{background:#eef4f9;color:var(--ink)}
+body{font-variant-numeric:tabular-nums}
+main>section{max-width:1680px;margin-inline:auto}
+:is(.app,.auth,.staffApp,dialog) :is(button,select,input,textarea,.search){border-radius:11px;border-color:#d3dfea;color:#173453}
+:is(.app,.staffApp,dialog) button:hover:not(:disabled){border-color:#9ab9ce;background-color:#f3f9fb}
+:is(.app,.auth,.staffApp,dialog) button.primary,.auth form .primary{background:#006e68;color:white;border-color:transparent;box-shadow:0 3px 7px #086b6221;font-weight:620}
+:is(.app,.auth,.staffApp,dialog) button.primary:not(:disabled):hover{background:#005951;color:#fff;border-color:transparent}
+:is(.app,.auth,.staffApp,dialog) :is(input,textarea,select):focus{border-color:#087e77;box-shadow:0 0 0 3px #008c811c}
+html[data-cloud=true] :focus-visible,:focus-visible{outline:3px solid #1675b5;outline-offset:2px}
+h1,h2,h3,strong,.line b{color:var(--ink)}
+article,.roomSheet,.roomList,.periodRow,.phoneGroup,.reports article,.chargePeek{border-color:var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.app>main>header:not(.phoneHead),.staffApp>header:not(.phoneHead){background:#f9fcff;border-bottom-color:#dce7f1;color:#435c76}
+.app>main>header .sync,.staffApp .sync{font-weight:620;border-radius:20px}
+.sync.live{background:#d8f4e8;color:#075f4d}
+.pageTitle h1{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.8px;color:#102d49}
+.titleGlyph{display:grid;place-items:center;border-radius:12px;background:#d5eeec;color:var(--sea);width:39px;height:39px;flex-shrink:0}
+.titleGlyph svg{width:21px;height:21px;stroke-width:1.9}
+.pageTitle .actions>button,.stats button{min-height:40px}
+.overview,.deskSummary{border:none;overflow:hidden;background:var(--scene);position:relative;color:white;box-shadow:0 7px 16px #0d364719}
+.overview:before,.deskSummary:before{content:"";position:absolute;inset:0;pointer-events:none;background:url("./ridge.svg") right bottom/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 37%,#000 96%)}
+.overview{padding:24px 26px;min-height:118px;border-radius:19px;grid-template-columns:1fr 1fr 1fr 1.46fr}
+.overview:before{background-size:auto 113%;mask-image:linear-gradient(90deg,transparent 48%,#000 99%)}
+.overview>div,.deskSummary>*{position:relative}
+.overview>div+div{border-color:#ffffff36}
+.overview small{color:#e1f1fb;font-weight:510;gap:8px;font-size:13px}
+.overview small svg{width:17px;height:17px;color:#78ead1}
+.overview strong{color:#fff;line-height:1.18;font-family:inherit;font-size:31px;font-weight:680;letter-spacing:-1px;margin-top:8px}
+.overview .overviewBar{padding:9px 18px;border-radius:13px;background:#092746c9;border:1px solid #ffffff2b;max-width:200px}
+.overview progress,.overview progress::-webkit-progress-bar,.deskSummary progress,.deskSummary progress::-webkit-progress-bar{background:#ffffff40}
+.overview progress::-webkit-progress-value,.deskSummary progress::-webkit-progress-value{background:#6ee9c9}
+.stats{margin:18px 0 24px;gap:9px}
+.stats button{font-size:13px;min-height:41px;padding:8px 13px;border-radius:12px;background:#ffffffd9}
+.stats button>span,.stats .all span{display:flex;background:transparent!important;width:16px;height:16px}
+.stats svg{display:block;width:16px;height:16px;color:var(--fg);stroke-width:2}
+.stats button.selected,.stats button.selected:not(:disabled):hover{background:#163b5c;border-color:#163b5c;color:white}
+.stats .selected svg,.stats .selected strong{color:white}
+.stats .all svg{color:inherit}
+:is(.badge,.stats button).available,[data-state=available]{--fg:#07634f;--tint:#daf5ea;--stripe:#26a886}
+:is(.badge,.stats button).occupied,[data-state=occupied]{--fg:#244e98;--tint:#e1ecff;--stripe:#497cdc}
+:is(.badge,.stats button).reserved,[data-state=reserved]{--fg:#664499;--tint:#efe7ff;--stripe:#9465cf}
+:is(.badge,.stats button).cleaning,[data-state=cleaning]{--fg:#8b490a;--tint:#ffefd4;--stripe:#e69e36}
+.app .badge,dialog .badge,.app .roomList .badge{color:var(--fg);background:var(--tint);font-weight:590;padding:5px 8px;border-radius:8px;gap:5px;display:inline-flex;align-items:center;width:fit-content}
+.badge>svg{width:14px;height:14px;flex-shrink:0;stroke-width:2}
+.app .desk .grid>.room[data-state]{border-radius:16px;padding:17px;background:linear-gradient(125deg,color-mix(in srgb,var(--tint) 47%,white),#fff 67%);border:1px solid #d2e0ea;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.app .desk .grid>.room[data-state]::after{content:"";position:absolute;left:0;top:20px;width:4px;height:27px;background:var(--stripe);border-radius:0 4px 4px 0}
+.app .desk .grid>.room[data-state].picked,.app .desk .grid>.room[data-state]:hover{box-shadow:0 0 0 1px var(--sea),0 6px 15px #08274b10;border-color:var(--sea)}
+.app .desk .room strong{font-family:inherit;font-weight:720;font-size:24px}
+.app .desk .room .foot{font-size:13px;font-weight:550;color:#23425d;border-top:1px solid #e3ebf2;padding-top:12px}
+.app .desk .room small{color:#4a6279}
+.app #detail:not(.stay),.staffApp article{border:1px solid var(--line);overflow:hidden}
+.app #detail:not(.stay)>.pad{padding:20px}
+.app #detail:not(.stay) .pad>.title:first-child{margin:-20px -20px 0;padding:20px 20px 8px;background:#153f60}
+.app #detail:not(.stay) .pad>.title:first-child h2{color:white;font-size:21px}
+.app #detail:not(.stay) .pad>.title:first-child+small{display:block;margin:0 -20px 19px;padding:0 20px 19px;background:#153f60;color:#d2e5f1}
+:is(.desk,#detail) .openStay{background:#e3f4f1;color:var(--sea)}
+:is(.line,.periodRow,.checkoutCard,.forecast) :is(b,strong){font-family:inherit;font-weight:650;font-variant-numeric:tabular-nums}
+.stayHead .roomIcon,.roomIcon,.roomSheet .initial,.guestBox .identity>span:first-child{color:#006454;background:#d6f4ec}
+.stayHead .roomIcon svg{color:#006454}
+.stay .periodRow,.stay .forecast{background:#e3f2f5;border-color:#d2e7ea}
+.guestBox,.stayLeft article,.roomSheet,.roomList,.chargePeek{background:#fff}
+.checkoutCard{border-top:4px solid #0d837a}
+.app .stay .privacy{color:#075e65}
+.app .roomBar button,.app .return{color:#0e4e67}
+.app .stay .roomSheet.choices>button{border-radius:0;background:transparent}
+.roomSheet.choices>button>svg:first-child,.datesSheet>summary>svg:first-child,.billSheet>summary>svg:first-child{color:var(--sea)}
+dialog,.auth article{box-shadow:0 24px 64px #0e2b4d30;border:1px solid #d7e2ef}
+dialog::backdrop{background:#071c34a3;backdrop-filter:blur(4px)}
+dialog.entryDialog>.title{background:#f0f6fa;border-bottom:1px solid var(--line)}
+.entryDialog .folio .billHead{padding:16px;border-radius:14px;background:#e7f4f3}
+.folio .billHead h2{color:#074d52}
+.folio .billRef,.folio .chargesHeader,.property svg{color:#005e5c}
+:is(.folio,.reports,.cashier,.inventory,article) th{background:#e6eff6;color:#304d6a;font-weight:620}
+:is(.folio,.reports,.cashier,.inventory,article) tr:nth-child(even) td{background:#f7fbfd}
+.app .reports .totals,.cashier .totals,.workspace .accountInfo{background:linear-gradient(110deg,#153c60,#0c616c);padding:17px 19px;border-radius:14px;color:#e7f4ff}
+.app .reports .totals b,.cashier .totals b,.workspace .accountInfo b,.workspace .accountInfo small{color:#fff}
+.app .setup summary,.inventory summary,.archive summary,.phoneGroup>summary,.app .workspace details>summary,.auth summary{color:#075e65;font-weight:610}
+.workspace summary::marker,.setup summary::marker,.phoneGroup summary::marker{color:#087c71}
+.workspace details[open]{padding:13px;border-radius:13px;border:1px solid #cfe2e7;background:#f7fbfd}
+.app .workspace details{margin-top:7px}
+.workspace .journalRow{border-radius:12px;padding:14px;background:white;border:1px solid var(--line);margin-top:8px}
+.workspace p,.app .setup p{color:#475e78}
+.app .sheetList button[aria-pressed=true],.app .sheetList button.applied{background:#def5ef;color:#045e53}
+.app .sheetList button svg:first-child{color:#00766e}
+.app .menu .room {background:linear-gradient(120deg,#fff,#ebf7f6);border-color:#d4e6eb}
+.app .menu .room:not(:disabled):hover{border-color:var(--sea)}
+.auth{background:radial-gradient(ellipse at 70% 0,#237989,transparent 58%),url("./ridge.svg") right bottom/cover no-repeat,#102c4b}
+.auth article{border-radius:23px;border:none;background:#fff}
+.auth .logo span,.app>aside .logo span,.phoneHead .mark{background:#00736b}
+.auth .pad{padding:25px 27px}
+.auth .pad>.title{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.auth h2{font-size:20px}
+.auth .entryOptions{color:#184d62}
+.pendingDesk details,.pendingDesk p{color:#643c05}
+}
+@media screen and (min-width:801px){
+.app>aside{background:linear-gradient(166deg,#102d4a,#0e253f 65%,#0d324b);border-right:0;padding:0 14px 20px}
+.app>aside .logo{color:#fff;letter-spacing:-.7px}
+.app>aside .logo span{background:#10776f;border:1px solid #6ee9c947}
+.app>aside .property{background:#ffffff0d;border:1px solid #ffffff1f;color:white;border-radius:14px}
+.app>aside .property b{color:white}
+.app>aside .property small,.app>aside .practice,.app>aside .practice button{color:#c5d6e7}
+.app>aside .property svg{color:#74e2cb}
+.app>aside .practice{background:transparent;border-top:1px solid #ffffff26;border-radius:0}
+.app>aside nav button,.app>aside nav button:not(:disabled):hover{color:#d2e2f0;background:transparent;min-height:45px;font-size:14px;gap:12px;margin-bottom:3px}
+.app>aside nav button svg{color:#a0bcd3}
+.app>aside nav button:not(:disabled):hover{background:#ffffff12}
+.app>aside nav button.chosen,.app>aside nav button.chosen:hover:not(:disabled){background:#116d6c;color:#fff;box-shadow:inset 3px 0 #70e4c9}
+.app>aside nav button.chosen svg{color:#aeffed}
+.app>aside :focus-visible{outline-color:#7ceddd}
+}
+@media screen and (max-width:800px){
+.app .phoneHead,.staffApp .phoneHead{background:transparent;border:0}
+.app .phoneHead .propertyMenu,.staffApp .phoneHead .propertyMenu{background:transparent;border:0}
+.phoneHead .mark{background:#123b58;color:white}
+.app .phoneHead .hotelLabel small{color:#47647d}
+.app .deskSummary{padding:17px 18px 16px;border-radius:19px;background:linear-gradient(110deg,#102c4d,#165776 75%,#08737b)}
+.deskSummary:before{background-position:right 1px top 19px;background-size:auto 55%;mask-image:linear-gradient(90deg,transparent 30%,#000 100%);opacity:.85}
+.deskSummary .deskTop h1{color:white;font-size:18px;font-weight:660}
+.deskSummary .deskTop time{color:#fff;font-weight:570}
+.deskSummary .occupancyLine{margin:15px 0 10px;gap:6px;color:#dbeaf6}
+.deskSummary .occupancyLine strong{color:white;font-size:29px}
+.deskSummary .occupancyLine b{color:white;border-radius:7px;background:#092943c9;padding:3px 7px;margin-left:auto;font-size:13px}
+.deskSummary .guestCounts,.deskSummary .guestCounts b{color:#f0f8ff}
+.deskSummary .guestCounts{gap:10px;line-height:1.4}
+.app .deskSummary .actions{gap:9px;margin-top:15px}
+.app .deskSummary .actions button{background:#123651b0;color:white;border:1px solid #ffffff75;min-height:45px}
+.app .deskSummary .actions button.primary{background:#82ecd3;border-color:#82ecd3;color:#063c3c;box-shadow:none}
+.app .roomList{padding:0 13px;box-shadow:var(--shadow)}
+.app .roomList .room[data-state]{padding:13px 0;border-radius:0;grid-template-columns:46px minmax(0,1fr) auto 14px;gap:9px;background:#fff}
+.app .roomList .room[data-state] strong{background:var(--tint);color:var(--fg);min-height:44px;display:grid;place-items:center;font-size:16px;padding:4px 2px;border-radius:12px}
+.app .roomList .room .badge{font-size:11px;background:transparent;padding:0;gap:4px}
+.app .roomList .room .badge svg{width:14px;height:14px}
+.roomList .roomPerson small{color:#4f6580}
+.app .roomTools button{height:44px;width:44px;color:#214967}
+.app>aside nav{background:#102a45;border:0;padding:6px 4px max(6px,env(safe-area-inset-bottom));box-shadow:0 -6px 16px #132e4b12}
+.app>aside nav button,.app>aside nav button:not(:disabled):hover{background:none;color:#d3e3f1;border:0;min-height:57px;font-weight:520}
+.app>aside nav button.chosen,.app>aside nav button.chosen:not(:disabled):hover{background:#194f62;color:#93f7da}
+.app>aside nav button svg{width:20px;height:20px}
+.app>aside nav button:focus-visible{outline-color:#8ef1db;outline-offset:-3px}
+.app .pageTitle h1{font-size:21px;gap:10px;letter-spacing:-.5px}
+.app .pageTitle .titleGlyph{width:35px;height:35px}
+.app .pocket .roomPay{background:#113450;color:white;border:0;box-shadow:0 -7px 16px #183d5b11}
+.app .pocket .roomPay :is(small,b,strong){color:#fff}
+.app .pocket .roomPay .primary{background:#87ebd2;color:#103d39}
+.app .roomBar button{border:1px solid #d6e2ed;background:white;border-radius:14px}
+.app .pocket .roomSheet,.app .pocket .chargePeek{border-radius:17px;box-shadow:var(--shadow)}
+.app .roomSheet .initial{color:#084f4d;background:#d8f4ec}
+.app .roomSheet .choices,.roomSheet .billBody{overflow-wrap:anywhere}
+.app .chargePeek>div{gap:8px}
+.app .pocket .chargePeek b{color:#133d56}
+.app .phoneGroup>summary,.app .workspace summary,.app .roomSheet summary{min-height:46px}
+.app :is(.pageTitle,.tools,.workspace,.setup,.sheetBody,.roomPay,.actions) button,dialog button{min-height:44px}
+.app .roomList .room .roomPerson b{color:#112e48}
+}
+@media screen and (max-width:365px){
+.app .roomList .room[data-state]{grid-template-columns:43px minmax(0,1fr) auto 13px;gap:6px}
+.app .roomList .room .badge{font-size:10.5px}
+.app .roomList .room .badge svg{display:none}
+.app .deskSummary{padding:15px}
+.app .roomList{padding-inline:11px}
+.app>aside nav button{font-size:10.5px}
+}
+
+@media screen{
+html body .app>aside nav button:not(.chosen){color:#d9e8f6}
+html body .app>aside nav button:not(.chosen) svg{color:#adcce4}
+html body .app>aside nav button.chosen{color:#acffeb}
+.app .stats button.selected svg{color:#fff}
+.app .deskSummary:before{mask-image:linear-gradient(to bottom,#000 0%,#000 48%,transparent 64%),linear-gradient(90deg,transparent 18%,#000 100%);mask-composite:intersect}
+.app .desk .grid .room[data-state]:hover:not(.picked){border-color:#91bac3;box-shadow:0 3px 9px #12345614}
+.app .roomList .room strong,.app .desk .room strong{font-family:inherit}
+.app .roomSheet .privacy,.app .pocket .guestBox button,.app .reports button,.app .pocket .title button{min-height:44px}
+}
+@media screen and (min-width:1000px){
+.app .reports .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.app .reports .totals>div+div{padding-inline-start:20px;border-left:1px solid #ffffff55}
+}
