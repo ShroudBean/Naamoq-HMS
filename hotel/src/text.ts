@@ -105,6 +105,8 @@ const labels: Record<string, string> = {
   navDesk:"Desk|डेस्क|Desk",
   navOperations:"Operations|सञ्चालन|Sanchalan",
   navManagement:"Management|व्यवस्थापन|Byawasthapan",
+  fdSaving:"Saving changes…|परिवर्तन सुरक्षित गर्दै…|Pariwartan save gardai…",
+  fdEmptyHotel:"No rooms have been set up yet.|अझै कुनै कोठा थपिएको छैन।|Ahile samma kunai kotha thapeko chhaina.",
   fdDepart:"Departures|प्रस्थान|Prasthan",
   fdClean:"Rooms to clean|सफा गर्नुपर्ने कोठा|Safa garnuparne kotha",
   fdClear:"No arrivals, departures or cleaning due today.|आज आगमन, प्रस्थान वा सरसफाइ बाँकी छैन।|Aaja aagaman, prasthan wa sarsafai baki chhaina.",

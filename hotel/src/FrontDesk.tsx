@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react"
-import { CalendarPlus, Search, ChevronRight, ChevronDown, Plus } from "lucide-react"
+import { CalendarPlus, Search, ChevronRight, ChevronDown, Plus, LogIn, LogOut, Brush,
+  CircleAlert, CircleCheck, Utensils, ReceiptText, BedDouble } from "lucide-react"
 import { Button } from "./components/ui/button"
 import { active, admit, balance, due, meals, nights, readyRoom, received, state, type Stay } from "./model"
 import { getNepaliDate } from "./naamoq/nepaliDate"
@@ -67,9 +68,10 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
     trigger.current=button
     setRetry(null)
     pick(no)
+    const keyboard=button.matches(":focus-visible")
     if(!phone)requestAnimationFrame(()=>{
       const detail=document.getElementById("detail")
-      if(button.matches(":focus-visible"))detail?.focus({preventScroll:true})
+      if(keyboard)detail?.focus({preventScroll:true})
       detail?.scrollIntoView({block:"nearest"})
     })
   }
@@ -85,9 +87,10 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
       if(sheet)dismiss()
     })
   }
+  const retryable = retry && retry.room===selected && retry.version===h.version && retry.day===day
   const failure = error && <div className="fdError" role="alert">
-    {t(error==="disconnected"?"offlineHelp":error)}
-    {retry && retry.room===selected && retry.version===h.version && retry.day===day &&
+    <CircleAlert aria-hidden/><span>{t(error==="disconnected"?"offlineHelp":error)}</span>
+    {retryable &&
       <Button variant="outline" disabled={busy} onClick={()=>changeRoom(retry.room,retry.hold)}>{t("fdRetry")}</Button>}
   </div>
   function task(key:string,options:{room:string;stay?:Stay}[]) {
@@ -95,9 +98,10 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
     const desc=(x:typeof target)=>t("room")+" "+d(x.room)+(x.stay?" · "+x.stay.people[0].name:"")
     const departing=key==="fdDepart"
     const needsClean=key==="fdClean"
+    const Icon=needsClean?Brush:departing?LogOut:LogIn
     const blocked=target && !departing && !needsClean && byNo(target.room)?.status!=="reserved"
-    return <div className="fdTask" key={key}>
-      <div><b>{t(key)}</b> <span>{d(options.length)}</span></div>
+    return <div className="fdTask" key={key} data-zero={options.length===0?"true":undefined}>
+      <div className="fdTaskLabel"><Icon aria-hidden/><b>{t(key)}</b><span>{d(options.length)}</span></div>
       {target && <>
         {options.length>1 ? <select aria-label={t(key)} value={target.room}
           onChange={e=>choose({...choices,[key]:e.target.value})}>
@@ -110,7 +114,7 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
             changeQuery("")
             select(target.room,e.currentTarget)
           }
-        }}>{t(departing?"checkout":needsClean||blocked?"fdReview":"checkin")}</Button>
+        }}>{t(departing?"checkout":needsClean||blocked?"fdReview":"checkin")}<ChevronRight aria-hidden/></Button>
       </>}
     </div>
   }
@@ -126,12 +130,14 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
       <div className="fdPanelTop">
         {!phone && <h2>{roomName}</h2>}
         <span className="fdState" data-status={status}>{t(status)}</span>
-        <span>{t(r.type)}{floor(r.no) && " · "+t("floor")+" "+d(floor(r.no))}</span>
+        <span><BedDouble aria-hidden/>{t(r.type)}{floor(r.no) && " · "+t("floor")+" "+d(floor(r.no))}</span>
       </div>
+      {failure}
+      {busy && <p role="status" className="fdSaving">{t("fdSaving")}</p>}
       {s && <div className="fdGuest">
         <strong>{s.people.map(g=>g.name).join(", ")}</strong>
-        <span>{t(amount<0?"refund":occupied?"dueToday":"fdEstimate")}</span>
-        <strong>{money(Math.abs(amount))}</strong>
+        <div className="fdBalance"><span>{t(amount<0?"refund":occupied?"dueToday":"fdEstimate")}</span>
+        <strong>{money(Math.abs(amount))}</strong></div>
       </div>}
       <dl>
         {s && row("arrival",date(s.start))}
@@ -141,13 +147,15 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
       {!s && <p>{t(r.dirty?"clean":"free")}</p>}
       <div className="fdActions tw:grid tw:gap-[8px]">
         {occupied ? <>
-          <Button disabled={busy} onClick={()=>open("checkout",r.no)}>{t("checkout")}</Button>
-          <Button variant="outline" onClick={food}>{t("fdFood")}</Button>
-          <Button variant="outline" onClick={()=>manage(s)}>{t("folio")}</Button>
-        </> : r.dirty ?
-          <Button disabled={busy} onClick={()=>changeRoom(r.no)}>{t("fdMark")}</Button> : s ?
-          <Button disabled={busy} onClick={()=>changeRoom(r.no,s)}>{t("checkin")}</Button> : <>
-          <Button disabled={busy} onClick={()=>open("checkin",r.no)}>{t("checkin")}</Button>
+          <Button className="fdPrimaryOut" variant="default" disabled={busy} onClick={()=>open("checkout",r.no)}><LogOut aria-hidden/>{t("checkout")}</Button>
+          <div className="fdSubActions">
+            <Button variant="outline" disabled={busy} onClick={food}><Utensils aria-hidden/>{t("fdFood")}</Button>
+            <Button variant="outline" onClick={()=>manage(s)}><ReceiptText aria-hidden/>{t("folio")}</Button>
+          </div>
+        </> : error && retryable ? null : r.dirty ?
+          <Button variant="outline" disabled={busy} onClick={()=>changeRoom(r.no)}><Brush aria-hidden/>{t("fdMark")}</Button> : s ?
+          <Button variant={phone?"default":"outline"} disabled={busy} onClick={()=>changeRoom(r.no,s)}>{t("checkin")}</Button> : <>
+          <Button variant={phone?"default":"outline"} disabled={busy} onClick={()=>open("checkin",r.no)}>{t("checkin")}</Button>
           <Button variant="outline" onClick={()=>open("reserve",r.no)}>{t("reserve")}</Button>
         </>}
         {s && <Button variant="ghost" onClick={()=>view(s)}>{t("roomDetails")}<ChevronRight size={16}/></Button>}
@@ -162,7 +170,6 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
           {row(planned<paid?"refund":"fdEstimate",money(Math.abs(planned-paid)))}
         </dl>
       </details>}
-      {failure}
     </div>
   }
   return <div className="fd">
@@ -170,10 +177,10 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
       <h1>{t("desk")}</h1>
       <time dateTime={day}>{date(day)}</time>
       <div className="tw:flex tw:gap-[8px]">
-        <Button variant="outline" onClick={()=>open("reserve",ready?.room.no??current?.room.no??rooms[0].room.no)}>
+        <Button variant="outline" disabled={!rooms.length||busy} onClick={()=>open("reserve",ready?.room.no??current?.room.no??rooms[0].room.no)}>
           <CalendarPlus size={16}/>{t("reserve")}
         </Button>
-        <Button disabled={!ready||busy} onClick={()=>ready && open("checkin",visibleSelection && current?.status==="available"?selected:ready.room.no)}>
+        <Button variant={phone && sheet?"outline":"default"} disabled={!ready||busy} onClick={()=>ready && open("checkin",visibleSelection && current?.status==="available"?selected:ready.room.no)}>
           <Plus size={16}/>{t("checkin")}
         </Button>
       </div>
@@ -187,11 +194,12 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
       {t("occupancy")} {d(Math.round(100*counts("occupied")/rooms.length))}% · {t("inhouse")} {d(rooms.reduce((count,r)=>count+(r.status==="occupied"?r.stay?.people.length??0:0),0))}
     </p>}
     {(!current || (phone?!sheet:!visibleSelection)) && failure}
+    {busy && (phone?!sheet:!visibleSelection) && <p className="fdSaving" role="status">{t("fdSaving")}</p>}
     <div className="fdLayout">
       <div className="tw:min-w-0">
         <h2>{t("today")}</h2>
         <div className="fdTasks">
-          {arrivals.length+departures.length+cleaning.length===0?<p>{t("fdClear")}</p>:<>
+          {arrivals.length+departures.length+cleaning.length===0?<p role="status"><CircleCheck aria-hidden/>{t("fdClear")}</p>:<>
             {task("arrivalsTab",arrivals.map(stay=>({room:stay.room,stay})))}
             {task("fdDepart",departures.map(stay=>({room:stay.room,stay})))}
             {task("fdClean",cleaning.map(({room})=>({room:room.no})))}
@@ -212,17 +220,17 @@ export function FrontDesk({h,day,t,d,money,lang,phone,busy,save,selected,pick,cl
               aria-pressed={r.no===selected && (!phone||sheet)} aria-haspopup={phone?"dialog":undefined}
               onClick={e=>select(r.no,e.currentTarget)}>
               <strong>{d(r.no)}</strong>
-              <span>{s?s.people[0].name+(s.people.length>1?" +"+d(s.people.length-1):""):t(r.type)}</span>
               <small>{t(status)}</small>
+              <span>{s?s.people[0].name+(s.people.length>1?" +"+d(s.people.length-1):""):t(r.type)}</span>
             </button>)}</div>
         </div>)}
-        {!groups.size && <div className="fdEmpty" role="status"><p>{t("fdNoRooms")}</p>
+        {!rooms.length ? <p role="status" className="fdEmpty">{t("fdEmptyHotel")}</p> : !groups.size && <div className="fdEmpty" role="status"><p>{t("fdNoRooms")}</p>
           <Button variant="outline" onClick={()=>{changeFilter("all");changeQuery("")}}>{t("fdClearFilters")}</Button>
         </div>}
       </div>
       {phone ? sheet && current && <Sheet title={t("room")+" "+d(selected)} t={t}
         close={()=>{clearError();dismiss()}}>{detail(current)}</Sheet>
-        :current&&visibleSelection?detail(current):<p>{t("fdSelect")}</p>}
+        :current&&visibleSelection?detail(current):<p className="fdPrompt">{t("fdSelect")}</p>}
     </div>
   </div>
 }

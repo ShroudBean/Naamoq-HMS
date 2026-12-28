@@ -373,6 +373,14 @@ function App({ h, remote }: { h: Hotel; remote?: Remote }) {
     </>
   );
   const onDesk = page==="desk" && !focused
+  // The desk has its own compact navigation. Keep the existing access limits.
+  const deskRoutes: Page[] = ["desk", "bookings", "register", "cashier", "kitchen", "settings"]
+  const routes = Object.keys(pages) as Page[]
+  const ordered = onDesk ? [...deskRoutes,...routes.filter(k=>!deskRoutes.includes(k))] : routes
+  const visibleRoutes = remote?.desk
+    ? ordered.filter(k=>["overview","desk","food","bookings"].includes(k))
+    : ordered.slice(0,phone ? 4 : onDesk ? deskRoutes.length : ordered.length)
+  const otherRoutes = ordered.slice(visibleRoutes.length)
   const connection = research?<>{copyStatus!=="localOnly"&&<button onClick={()=>go("settings")} className={"copyFlag "+copyStatus}>{t(copyStatus)}</button>}{phone&&<Install t={t}/>}</>:remote&&<span data-revision={h.version} className={"sync "+remote.sync} aria-live="polite">{t(remote.sync)}</span>
   const preferences = <>
           {(!onDesk||phone) && <span>
@@ -424,15 +432,12 @@ function App({ h, remote }: { h: Hotel; remote?: Remote }) {
           naamoq
         </div>
         <nav className={remote?.desk ? "limited" : ""}>
-          {(Object.keys(pages) as Page[])
-            .filter(
-              (k) => remote?.desk ? ["overview", "desk", "food", "bookings"].includes(k) : !phone || Object.keys(pages).indexOf(k)<4,
-            )
+          {visibleRoutes
             .map((k) => {
               const Icon = pages[k];
               return (
                 <Fragment key={k}>
-                {!phone && navGroups[k] && <div className="navGroup">{t(navGroups[k]!)}</div>}
+                {!phone && !onDesk && navGroups[k] && <div className="navGroup">{t(navGroups[k]!)}</div>}
                 <button data-route={k}
                   aria-current={page===k?"page":undefined}
                   className={page === k ? "chosen" : ""}
@@ -444,9 +449,9 @@ function App({ h, remote }: { h: Hotel; remote?: Remote }) {
                 </Fragment>
               );
             })}
-          {!remote?.desk && (
+          {!remote?.desk && (phone || onDesk) && (
             <button
-              className={"more"+(Object.keys(pages).indexOf(page)>=4?" chosen":"")}
+              className={"more"+(otherRoutes.includes(page)?" chosen":"")}
               aria-expanded={more}
               onClick={() => setMore(!more)}
             >
@@ -454,6 +459,10 @@ function App({ h, remote }: { h: Hotel; remote?: Remote }) {
               {t("more")}
             </button>
           )}
+          {onDesk && !phone && more && !remote?.desk && otherRoutes.map(k=>{
+            const Icon=pages[k]
+            return <button key={k} data-route={k} onClick={()=>go(k)}><Icon/>{t(k)}</button>
+          })}
         </nav>
         {!phone && <div className="navFooter">
           {research && <Install t={t}/>}
@@ -461,7 +470,7 @@ function App({ h, remote }: { h: Hotel; remote?: Remote }) {
         </div>}
       </aside>
       {phone && more && !remote?.desk && <Sheet title={t("more")} t={t} close={()=>setMore(false)}>
-        <div className="sheetList">{(Object.keys(pages) as Page[]).slice(4).map(k=>{
+        <div className="sheetList">{otherRoutes.map(k=>{
           const Icon=pages[k]
           return <button key={k} data-route={k} aria-pressed={page===k} onClick={()=>go(k)}><Icon/>{t(k)}<ChevronRight/></button>
         })}</div>

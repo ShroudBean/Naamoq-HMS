@@ -1,348 +1,381 @@
-/* Staff workspace. Keep print layouts and export visibility independent. */
+/* Naamoq HMS — Calm editorial workspace. Pure white canvas, 1px hairlines, restrained ink. */
 .titleGlyph{display:none}
 @media screen {
-:root{--ink:#151f20;--accent:#087756;--muted:#53635f;--line:#dfe6e2;--wash:#f6f8f7;--soft:#e4f4ec;background:white;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-body,.app,.staffApp{background:white;color:var(--ink)}
-:is(.app,.staffApp,.auth,dialog) :is(button,input,textarea,select,.search){border-radius:7px;border-color:#dce3df}
-:is(.app,.staffApp,.auth,dialog) button{font-weight:510}
-:is(.app,.staffApp,.auth,dialog) button:hover:not(:disabled){background-color:#f1f6f3}
-body :is(.app,.staffApp,.auth,dialog) button.primary,body dialog.entryDialog button.primary{color:white;background:var(--accent);border-color:transparent;box-shadow:none;font-weight:610}
-body :is(.app,.staffApp,.auth,dialog) button.primary:hover:not(:disabled){background:#055f46}
-html body :focus-visible{outline:3px solid #097557;outline-offset:2px}
-:is(.app,.auth,.staffApp,dialog) :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px #08775614}
-:where(.app,.staffApp,.auth,dialog) :is(h1,h2,h3){color:var(--ink);font-weight:620}
-.app .pageTitle h1,.staffApp h1{font-weight:610;font-size:30px;line-height:1.22;letter-spacing:-1px}
-.app .pageTitle{margin:0 0 21px;gap:10px;align-items:center}
-.app .pageTitle button{min-height:38px;font-size:14px;padding:8px 13px;gap:10px}
-.app h2,.staffApp h2{font-size:16px;font-weight:610;letter-spacing:-.4px}
-article,.app .workspace,.app .setup,.roomSheet,.roomList,.periodRow,.phoneGroup,.chargePeek,.app .reports article,.cashier article{border:1px solid var(--line);box-shadow:0 1px 3px #1f332509;border-radius:14px;background:white}
-.app :is(.inventory,.setup,.workspace,.archive,.phoneGroup) summary,.auth summary,.staffApp summary,.roomSheet.choices>button>svg:first-child,.datesSheet>summary>svg:first-child,.billSheet>summary>svg:first-child{color:#096349}
-.app :is(.setup,.workspace,.phoneGroup,.archive) summary,.auth summary{min-height:40px;align-content:center;font-weight:590}
-.app .workspace details[open]{border:1px solid var(--line);border-radius:10px;background:var(--wash);padding:14px}
-.workspace .journalRow{border:1px solid var(--line);border-radius:9px;padding:12px;background:white;margin:8px 0}
-.app th,dialog th,.staffApp th{background:var(--wash);color:#3b4e47;font-weight:600}
-.app tr:nth-child(even) td{background:#fbfcfb}
-.app .reports .totals,.app .cashier .totals,.workspace .accountInfo{background:var(--wash);color:#385249;border-radius:10px;padding:16px;margin:12px 0}
-.app .reports .totals b,.app .cashier .totals b,.workspace .accountInfo b{color:#12382b}
-.app .sync.live,.staffApp .sync.live{color:#086448;background:#e2f6eb}
-.app .sheetList button:is(.applied,[aria-pressed=true]){background:var(--soft);color:#075c42}
-.app .sheetList button svg:first-child{color:var(--accent)}
-.logo span,.app>aside .logo span,.auth .logo span{background:#172a21;border-radius:8px;width:30px;height:30px}
-.logo span svg{width:21px;height:21px}
-.app>aside .logo{font-size:21px;letter-spacing:-.9px;padding:0 10px;height:74px;gap:10px}
-.app nav button{color:#354743;gap:10px;border:0;background:none;min-height:44px;border-radius:7px}
-.app nav button.chosen,.app nav button.chosen:not(:disabled):hover{background:var(--accent);color:white;font-weight:610;box-shadow:none}
-.app nav button svg{width:18px;height:18px;color:inherit;flex-shrink:0}
-.app .navLabel{margin:27px 12px 12px;font-size:12px;color:#586965}
-.app .practice{background:none;padding:16px 5px 0;border-top:1px solid var(--line);border-radius:0;color:var(--muted)}
-.app .practice b{font-weight:500}
-.app>main>header.deskHeader{height:74px;gap:14px;background:#fff;border-bottom:1px solid #e8ece9;flex-wrap:nowrap;justify-content:space-between;padding-inline:clamp(22px,3.2vw,54px)}
-.app>main>header.deskHeader .sync{order:0}
-.deskHeader b{display:flex;align-items:center;font-size:14px;gap:10px;overflow-wrap:anywhere;font-weight:625;max-width:23%;line-height:1.3}
-.deskHeader svg{flex-shrink:0}
-.deskHeader label{margin:0}
-.app .openSearch,.app .findMobile{background:var(--wash);border:none;color:#52635c;min-height:40px}
-.app .openSearch{width:min(24vw,290px);margin-inline:auto;gap:10px;white-space:nowrap;font-size:13px;padding:0 12px}
-.app .openSearch span{display:block;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.openSearch kbd{margin-left:auto;font:12px monospace}
-.dialog,dialog{color:var(--ink);border:1px solid var(--line);box-shadow:0 20px 80px #122b2124}
-dialog::backdrop{background:#0e221b66;backdrop-filter:blur(2px)}
-dialog.entryDialog>.title{background:white;border-bottom:1px solid var(--line)}
-.entryDialog .folio .billHead{background:var(--wash);padding:13px;border-radius:10px}
-.folio .billRef,.folio .chargesHeader,.roomSheet .initial{color:#096349}
-dialog.finder{width:min(520px,94vw);max-height:76dvh;overflow:auto;padding:12px;border-radius:16px}
+:root{
+  --ink:#111110;
+  --ink-2:#52524e;
+  --muted:#787872;
+  --page:#ffffff;
+  --rail:#f7f7f6;
+  --surface:#ffffff;
+  --wash:#f4f4f2;
+  --line:#e7e7e3;
+  --line-strong:#d2d2cc;
+  --accent:#111110;
+  --accent-hover:#262624;
+  --soft:#f0f0ed;
+  --st-occ:#1c6b4e;
+  --st-res:#a16207;
+  --st-cln:#8c3f63;
+  --st-avl:#9d9d97;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  background:var(--page);
+  color:var(--ink);
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+body,.app,.staffApp{background:var(--page);color:var(--ink);font-family:Inter,"Desk Noto",sans-serif}
+:is(.app,.staffApp,.auth,dialog) :is(button,input,textarea,select,.search){border-radius:6px;border-color:var(--line-strong)}
+:is(.app,.staffApp,.auth,dialog) button{
+  font-weight:500;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+:is(.app,.staffApp,.auth,dialog) button:hover:not(:disabled){background-color:var(--wash)}
+body :is(.app,.staffApp,.auth,dialog) button.primary,body dialog.entryDialog button.primary{
+  color:#ffffff;background:var(--accent);border-color:var(--accent);box-shadow:none;font-weight:500;
+}
+body :is(.app,.staffApp,.auth,dialog) button.primary:hover:not(:disabled){background:var(--accent-hover)}
+html body :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:is(.app,.auth,.staffApp,dialog) :is(input,select,textarea):focus{border-color:var(--ink);box-shadow:0 0 0 2px rgba(17,17,16,0.08)}
+:where(.app,.staffApp,.auth,dialog) :is(h1,h2,h3){color:var(--ink);font-weight:600}
+.app .pageTitle h1,.staffApp h1{font-weight:600;font-size:24px;line-height:32px;letter-spacing:-0.02em}
+.app .pageTitle{margin:0 0 20px;gap:12px;align-items:center}
+.app .pageTitle button{min-height:36px;font-size:13px;padding:6px 14px;gap:6px}
+.app h2,.staffApp h2{font-size:14px;line-height:20px;font-weight:600;letter-spacing:0}
+article,.app .workspace,.app .setup,.roomSheet,.roomList,.periodRow,.phoneGroup,.chargePeek,.app .reports article,.cashier article{
+  border:1px solid var(--line);box-shadow:none;border-radius:8px;background:var(--surface);
+}
+.app th,dialog th,.staffApp th{background:#fafaf9;color:var(--ink-2);font-weight:500}
+.app tr:nth-child(even) td{background:#fcfcfb}
+.app .reports .totals,.app .cashier .totals,.workspace .accountInfo{background:var(--wash);color:var(--ink-2);border-radius:6px;padding:16px;margin:12px 0}
+.app .reports .totals b,.app .cashier .totals b,.workspace .accountInfo b{color:var(--ink)}
+.app .sync.live,.staffApp .sync.live{color:var(--st-occ);background:#eff5f2}
+.app .sheetList button:is(.applied,[aria-pressed=true]){background:var(--wash);color:var(--ink)}
+.logo span,.app>aside .logo span,.auth .logo span{background:var(--ink);border-radius:6px;width:26px;height:26px}
+.logo span svg{width:16px;height:16px;color:#ffffff}
+.app>aside .logo{font-size:16px;font-weight:600;letter-spacing:-0.02em;padding:0 8px;height:56px;gap:8px;color:var(--ink)}
+.app nav button{color:var(--ink-2);gap:8px;border:0;background:none;min-height:34px;border-radius:6px;font-weight:400;font-size:13px}
+.app nav button.chosen,.app nav button.chosen:not(:disabled):hover{background:#ebebea;color:var(--ink);font-weight:500;box-shadow:none}
+.app nav button svg{width:15px;height:15px;color:inherit;flex-shrink:0}
+.app .navLabel{margin:20px 8px 6px;font-size:11px;color:var(--muted)}
+.app .practice{background:none;padding:12px 8px 0;border-top:1px solid var(--line);border-radius:0;color:var(--muted);font-size:12px}
+.app>main>header.deskHeader{height:56px;gap:16px;background:var(--page);border-bottom:1px solid var(--line);flex-wrap:nowrap;justify-content:space-between;padding-inline:32px}
+.deskHeader b{display:flex;align-items:center;font-size:13px;gap:8px;font-weight:500;max-width:24%;line-height:20px;color:var(--ink)}
+.deskHeader svg{flex-shrink:0;width:15px;height:15px;color:var(--muted)}
+.deskHeader>span:not(.sync){font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.app .openSearch,.app .findMobile{background:#f7f7f6;border:1px solid var(--line);color:var(--ink-2);min-height:34px}
+.app .openSearch{width:min(28vw,300px);margin-inline:auto;gap:8px;white-space:nowrap;font-size:13px;padding:0 10px}
+.openSearch kbd{margin-left:auto;font:11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);background:var(--page);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.dialog,dialog{color:var(--ink);border:1px solid var(--line-strong);box-shadow:0 8px 28px rgba(17,17,16,0.08)}
+dialog::backdrop{background:rgba(17,17,16,0.28)}
+dialog.finder{width:min(520px,94vw);max-height:76dvh;overflow:auto;padding:12px;border-radius:10px}
 .finder>div,.finder>button{width:100%;display:flex;align-items:center;gap:10px}
-.finder>div{position:sticky;top:-12px;background:white;padding:6px 0}
-.finder input{flex:1}
-.finder>button{padding:12px;text-align:left;border:0;min-height:48px;color:var(--ink)}
+.finder>button{padding:10px 12px;text-align:left;border:0;min-height:44px;color:var(--ink)}
 .finder>button span{flex:1;overflow-wrap:anywhere}
 .finder small{display:block;color:var(--muted)}
-.auth{background:#f6f9f7}
-.auth article{box-shadow:0 5px 28px #153d290b;border:1px solid var(--line);border-radius:16px}
-.auth .pad{padding:26px}
-.auth .pad>.title{padding-bottom:18px;border-bottom:1px solid var(--line)}
-.auth h2{font-weight:620;letter-spacing:-.55px}
-.auth .entryOptions{color:var(--ink)}
-.auth :is(input,select,button){min-height:44px}
-.auth .entryOptions summary{padding-block:10px}
-.app .overview,.app .deskSummary{background:var(--wash);box-shadow:none;border:1px solid var(--line);color:var(--ink);border-radius:14px}
-.app :is(.overview,.deskSummary) :is(small,strong,b,h1,time,span,.occupancyLine,.guestCounts){color:var(--ink)}
-.app :is(.overview,.deskSummary) progress::-webkit-progress-value{background:var(--accent)}
-.app .stats .selected,.app .stats .selected:not(:disabled):hover{background:#192725;color:white;border-color:#192725}
-.app .stats .selected :is(svg,strong){color:white}
-.app .stats button span{background:transparent;display:grid;place-items:center}
-.app .stats svg,.app .badge svg{width:15px;height:15px}
-.app .stats button{min-height:38px}
-.app .badge,dialog .badge{display:inline-flex;align-items:center;width:fit-content;gap:5px;font-weight:560;border-radius:7px;padding:4px 7px}
-:is(.app,dialog) .badge.occupied,.roomList [data-state=occupied] strong{background:#e4edff;color:#184284}
-:is(.app,dialog) .badge.available,.roomList [data-state=available] strong{background:#dcf5ec;color:#076447}
-:is(.app,dialog) .badge.reserved,.roomList [data-state=reserved] strong{background:#ffeed1;color:#864600}
-:is(.app,dialog) .badge.cleaning,.roomList [data-state=cleaning] strong{background:#f4e6f2;color:#853062}
-.app .desk .grid .room{background:white;border:1px solid var(--line);padding:16px;border-radius:13px;box-shadow:none}
-.app .desk .grid .room.picked{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
-.app .desk .room strong{font-family:inherit}
-.app .menu .room,.app #detail .pad{background:white}
-.app .stayHead,.app #detail .stayHead{background:var(--wash);color:var(--ink)}
-.app .stayHead :is(h1,h2,small){color:var(--ink)}
+.app .badge,dialog .badge{display:inline-flex;align-items:center;width:fit-content;gap:6px;font-weight:500;border-radius:4px;padding:2px 6px;border:1px solid var(--line);background:var(--page);color:var(--ink-2);font-size:12px}
+:is(.app,dialog) .badge.occupied{color:var(--st-occ);border-color:#d5e4dd;background:#f4f8f6}
+:is(.app,dialog) .badge.reserved{color:var(--st-res);border-color:#ebdcb8;background:#fcf9f1}
+:is(.app,dialog) .badge.cleaning{color:var(--st-cln);border-color:#e6d3dc;background:#fbf5f8}
+.app .desk .grid .room{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:8px;box-shadow:none}
+.app .desk .grid .room.picked{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 }
+
 @media screen and (min-width:801px){
-.app{grid-template-columns:204px minmax(0,1fr)}
-.app>aside{background:#f9fbfa;padding:0 14px 18px;border-right:1px solid #e8eeea}
-.app nav button{font-size:14px;margin-bottom:4px;line-height:1.3}
+.app{grid-template-columns:224px minmax(0,1fr)}
+.app>aside{background:var(--rail);padding:0 12px 16px;border-right:1px solid var(--line)}
+.app nav button{margin-bottom:2px;line-height:20px}
 .app nav button:nth-child(5){margin-top:20px}
-.app>main>section,.staffApp>section{padding:30px clamp(22px,3.2vw,54px) 48px;max-width:1700px;margin:auto}
+.app>main>section,.staffApp>section{padding:28px 32px 48px;max-width:1360px;margin:0 auto}
 .app .reports .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media screen and (min-width:801px) and (max-width:1199px){
-.app{grid-template-columns:176px minmax(0,1fr)}
-.app>main>header.deskHeader{padding:0 18px;gap:8px}
+.app{grid-template-columns:188px minmax(0,1fr)}
+.app>main>header.deskHeader{padding:0 20px}
 .deskHeader>span:not(.sync){display:none}
-.app .openSearch{max-width:160px}
 .openSearch kbd{display:none}
-.app>aside{padding-inline:9px}
 }
 
-@media screen{
-.overviewGrid{display:grid;grid-template-columns:minmax(0, .76fr) minmax(0,1fr);gap:20px}
-.overviewGrid>*{min-width:0}
-.overviewGrid article,.figures .metric{margin:0;padding:22px;background:white}
-.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.app .figures .metric{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #1f332509;min-height:150px;white-space:normal}
-.figures i,.arrivalRow i{display:grid;place-items:center;font-style:normal;border-radius:50%;width:36px;height:36px}
-.figures i svg{width:18px;height:18px}
-.figures button>svg{position:absolute;right:18px;top:25px;width:16px;height:16px;color:#7c8a84}
-.houseNow i,.arrivalRow:nth-child(odd) i{color:#285395;background:#e1ebff}
-.arrivals i,.available i{color:#096448;background:#d8f6e9}
-.reserved i{color:#964c07;background:#ffedcf}
-.departed i,.arrivalRow i{color:#9d3658;background:#f6e4ec}
-.overviewGrid strong{display:block;line-height:1.2;font-weight:590;font-size:28px;letter-spacing:-1px;color:var(--ink);margin:14px 0 2px;overflow-wrap:anywhere}
-.overviewGrid .metric strong{font-size:30px;margin:12px 0 0}
-.overviewGrid small,.overviewGrid .metric span,.arrivalRow{color:var(--muted);font-size:12px;font-weight:420}
-.overviewGrid .metric span{font-size:13px}
-.cap{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px}
-.overviewGrid .cap h2{font-size:16px;margin:0;line-height:1.25}
-.app .cap select{font-size:12px;padding:7px 8px;width:auto;max-width:45%;min-height:35px}
-.app .cap button,.app .arrivalRow{border:0;background:none;color:var(--muted);font-size:12px;font-weight:440;flex-shrink:0;padding:0 3px;gap:3px}
-.cap svg,.arrivalRow svg{width:14px;height:14px}
-.nightGraph{display:flex;flex-direction:column;min-height:350px}
-.nightGraph strong{margin:21px 0 5px}
-.bars{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4%;flex:1;padding-bottom:0;margin-top:16px}
-.bars:before{content:"";position:absolute;inset:0 0 26px;background:repeating-linear-gradient(to bottom,#e9eeec 0px,#e9eeec 1px,transparent 1px,transparent 25%);border-bottom:1px solid #e9eeec;pointer-events:none}
-.app .bars button{z-index:1;padding:0;background:none;border:0;display:grid;grid-template-rows:1fr 26px;gap:0;font-size:12px;color:var(--muted);font-weight:420;border-radius:3px}
-.bars button span{width:100%;position:relative;align-self:stretch}
-.bars button i{position:absolute;bottom:0;left:5%;width:90%;min-height:2px;border-radius:6px 6px 0 0;background:#a4e3c9}
-.app .bars button[aria-pressed=true]{color:#086347;font-weight:650}
-.bars button[aria-pressed=true] i{background:#09855e}
-.bars button:hover i{background:#43ae84}
-.chartNote{margin-top:6px;line-height:1.4}
-.arriving .cap{margin-bottom:11px}
-.app .arrivalRow{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto 14px;gap:11px;text-align:left;min-height:65px;border-top:1px solid #edf0ee;border-radius:0;padding:7px 0}
-.arrivalRow b,.arrivalRow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arrivalRow b{color:var(--ink);font-size:14px;font-weight:570;margin-bottom:3px}
-.roomTiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:17px 0}
-.app .roomTiles button{font-size:12px;background:#edf1ef;border:0;padding:3px;min-height:38px;overflow-wrap:anywhere;white-space:normal}
-.app .roomTiles button[data-state=occupied],.roomLegend [data-state=occupied] i{background:#127755;color:white}
-.app .roomTiles button[data-state=reserved],.roomLegend [data-state=reserved] i{background:#ffe6b5;color:#894200}
-.app .roomTiles button[data-state=cleaning],.roomLegend [data-state=cleaning] i{background:#eddaf1;color:#6a306a}
-.app .roomTiles button:hover:not(:disabled){outline:2px solid #075b43;filter:brightness(.96)}
-.roomLegend,.roomLegend span{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
-.roomLegend{gap:12px}
-.roomLegend i{background:#edf1ef;width:10px;height:10px;border-radius:3px}
-.roomLegend b{color:var(--ink)}
-.weekTools,.weekFilter,.weekMove{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.weekTools{justify-content:space-between;gap:10px;margin:0 0 14px}
-.app .weekFilter button,.app .weekMove button,.app .weekMove input{min-height:38px;padding:7px 10px;gap:4px}
-.app .weekFilter button{background:transparent;border:0;font-size:14px;font-weight:500}
-.app .weekFilter button[aria-pressed=true],.app .weekFilter button[aria-pressed=true]:hover{background:#192624;color:white}
-.app .weekMove input{width:auto;font-size:13px}
-.weekTable{border:1px solid #dce3df;border-radius:11px;overflow:hidden}
-.weekTable section{padding:0;margin:0;max-width:none}
-.weekTable h3{padding:7px 14px;background:#f6f8f7;font-size:12px;font-weight:580;margin:0;letter-spacing:0}
-.weekHead,.weekRow{display:grid;grid-template-columns:96px repeat(7,minmax(0,1fr));border-bottom:1px solid #eef1ef}
-.weekRow:last-child{border-bottom:none}
-.weekHead{height:46px;background:#f8f9f8}
-.weekHead span,.weekHead b,.weekRow>b{display:flex;align-items:center;justify-content:center;font-weight:500;border-right:1px solid #ebefed;font-size:14px}
-.weekHead span{color:#56645e;text-align:center}
-.weekHead b{background:white;font-size:13px}
-.weekRow>b{justify-content:flex-start;padding:8px 8px 8px 18px;overflow-wrap:anywhere}
-.calendarTrack{grid-column:2/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(52px,auto)}
-.app .vacancy{padding:0;border:0;border-radius:0;border-right:1px solid #edf0ee;background:white;opacity:1}
-.weekHead .today,.app .vacancy.today{background:#e3f2ec;color:#064934}
-.app .vacancy.today{background:#f6faf8}
-.vacancy svg{visibility:hidden}
-.vacancy:is(:hover,:focus-visible):enabled svg{visibility:visible}
-.app .ribbon{margin:6px 3px;padding:7px 12px;justify-content:space-between;gap:5px;min-width:0;border:0;border-left:3px solid var(--r);border-radius:5px;z-index:1;background:var(--bg);color:var(--fg);text-align:left}
-.app .ribbon:hover:not(:disabled){background:var(--bg);filter:brightness(.96)}
-.ribbon.houseNow{--bg:#e4edff;--fg:#1d458b;--r:#568bfc}
-.ribbon.reserved{--bg:#fff1d5;--fg:#8d4700;--r:#fa9d2f}
-.ribbon.arrivals{--bg:#fce4f4;--fg:#9c226b;--r:#e56ac0}
-.ribbon.departed{--bg:#e7eeeb;--fg:#31473e;--r:#67917e}
-.ribbon span:first-child{min-width:0;flex:1}
-.ribbon b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:620;font-size:13px}
-.ribbon span+span{font-size:11px;max-width:45%;overflow-wrap:anywhere}
-.ribbon.short span+span,.ribbon small,.phoneVacancy,.blockedRoom{display:none}
-.app .pendingReservations{margin-top:22px;padding:20px}
-.pendingReservations h2{margin-bottom:14px}
-.weekTable p,.arriving p{padding:16px 0;color:var(--muted)}
-.weekTable p{text-align:center}
-}
+/* Status dots — minimal color, maximum scan clarity */
+.hmDot{display:inline-block;width:6px;height:6px;border-radius:999px;background:var(--st-avl);margin-right:6px;vertical-align:middle;flex:none}
+.hmDot[data-state=occupied]{background:var(--st-occ)}
+.hmDot[data-state=reserved]{background:var(--st-res)}
+.hmDot[data-state=cleaning]{background:var(--st-cln)}
+.hmDot[data-state=available]{background:#b8b8b2}
 
+/* ===== Overview — Flat Hairline Editorial Ledger ===== */
+.hmOverview{display:flex;flex-direction:column;gap:32px}
+.hmLedgerRow{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.app .hmLedgerRow button{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  padding:16px 20px;border:0;border-right:1px solid var(--line);border-radius:0;
+  background:transparent;box-shadow:none;text-align:left;min-height:84px;
+}
+.app .hmLedgerRow button:first-child{padding-left:0}
+.app .hmLedgerRow button:last-child{border-right:0}
+.app .hmLedgerRow button:hover:not(:disabled){background:#fafaf9}
+.hmLedgerRow span{font-size:12px;line-height:16px;color:var(--muted);font-weight:400}
+.hmLedgerRow strong{font-size:26px;line-height:32px;font-weight:500;letter-spacing:-0.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmLedgerRow small{font-size:12px;line-height:16px;color:var(--ink-2)}
+
+.hmSplit{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:0;border-bottom:1px solid var(--line);padding-bottom:32px}
+.hmChartPane{padding-right:32px;min-width:0;display:flex;flex-direction:column}
+.hmQueuePane{padding-left:32px;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.hmPaneHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hmPaneHead h2{font-size:14px;line-height:20px;font-weight:600;color:var(--ink);margin:0}
+.hmPaneHead small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.app .hmTextLink{border:0;background:transparent;color:var(--ink-2);font-size:12px;font-weight:500;padding:2px 4px;min-height:28px}
+.app .hmTextLink:hover:not(:disabled){color:var(--ink);background:transparent;text-decoration:underline}
+
+.hmUnderlineToggle{display:inline-flex;gap:14px}
+.app .hmUnderlineToggle button{
+  padding:2px 0 4px;min-height:28px;border:0;border-bottom:1.5px solid transparent;border-radius:0;
+  background:transparent;font-size:12px;color:var(--muted);font-weight:500;box-shadow:none;
+}
+.app .hmUnderlineToggle button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.app .hmUnderlineToggle button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+
+.hmHeroNum{display:flex;align-items:baseline;gap:10px;margin:4px 0 20px}
+.hmHeroNum strong{font-size:32px;line-height:36px;font-weight:500;letter-spacing:-0.025em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmHeroNum span{font-size:13px;color:var(--muted)}
+
+.hmDeskBars{
+  position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;
+  height:220px;padding-top:20px;
+}
+.hmDeskBars::before{
+  content:"";position:absolute;inset:20px 0 36px;
+  background:repeating-linear-gradient(to bottom,#efefec 0px,#efefec 1px,transparent 1px,transparent 33.33%);
+  border-bottom:1px solid var(--line-strong);pointer-events:none;
+}
+.app .hmDeskBars button{
+  z-index:1;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 36px;
+}
+.app .hmDeskBars button:hover:not(:disabled){background:transparent}
+.hmBarCol{position:relative;width:100%;height:100%}
+.hmBarCol em{
+  position:absolute;left:0;right:0;text-align:center;font-style:normal;
+  font-size:11px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.hmBarCol i{
+  position:absolute;bottom:0;left:24%;width:52%;min-height:2px;border-radius:2px 2px 0 0;
+  background:#e2e2dd;transition:background-color 140ms var(--ease);
+}
+.hmDeskBars button:hover .hmBarCol i{background:#b8b8b0}
+.hmDeskBars button[aria-pressed=true] .hmBarCol i{background:var(--ink)}
+.hmDeskBars button[aria-pressed=true] .hmBarCol em{color:var(--ink);font-weight:500}
+.hmBarLbl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-top:4px;font-variant-numeric:tabular-nums}
+.hmBarLbl b{font-size:12px;line-height:14px;font-weight:500;color:var(--muted)}
+.hmBarLbl small{font-size:11px;line-height:13px;color:#999992}
+.hmDeskBars button[aria-pressed=true] .hmBarLbl b,.hmDeskBars button[data-today=true] .hmBarLbl small{color:var(--ink);font-weight:600}
+.hmNote{margin-top:12px;font-size:12px;color:var(--muted);line-height:18px}
+
+.hmTableList{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.app .hmQueueRow{
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:12px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:transparent;box-shadow:none;text-align:left;min-height:52px;width:100%;
+}
+.app .hmQueueRow:hover:not(:disabled){background:#fafaf9}
+.hmQRoom{font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmQMain{min-width:0}
+.hmQMain b,.hmQMain small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmQMain b{font-size:13px;line-height:18px;font-weight:500;color:var(--ink)}
+.hmQMain small{font-size:12px;line-height:16px;color:var(--muted)}
+.hmQEnd{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hmEmpty{padding:20px 0;font-size:13px;color:var(--muted)}
+
+/* Room Matrix — flat hairline architectural grid */
+.hmMatrix{display:flex;flex-direction:column;gap:16px}
+.hmMatrixHead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hmMatrixTitle{display:flex;align-items:baseline;gap:10px}
+.hmMatrixTitle h2{font-size:14px;font-weight:600;margin:0}
+.hmMatrixTitle span{font-size:12px;color:var(--muted)}
+.hmFilterRow{display:flex;align-items:center;gap:16px;overflow-x:auto;scrollbar-width:none}
+.hmFilterRow::-webkit-scrollbar{display:none}
+.app .hmFilterRow button{
+  flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 0;min-height:30px;
+  border:0;border-bottom:1.5px solid transparent;border-radius:0;background:transparent;box-shadow:none;
+  font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;
+}
+.app .hmFilterRow button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.app .hmFilterRow button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.app .hmFilterRow button em{font-style:normal;color:#92928c;margin-left:2px;font-variant-numeric:tabular-nums}
+.app .hmFilterRow button[aria-selected=true] em{color:var(--ink-2)}
+
+.hmFloorTable{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.hmFloorLine{display:grid;grid-template-columns:84px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hmFloorIdx{padding:14px 12px;font-size:12px;font-weight:500;color:var(--muted);background:#fafaf9;border-right:1px solid var(--line)}
+.hmFloorCells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.app .hmCell{
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px;min-height:86px;
+  border:0;border-right:1px solid var(--line);border-radius:0;background:var(--surface);
+  text-align:left;box-shadow:none;
+}
+.app .hmCell:hover:not(:disabled){background:#fafaf9}
+.hmCellTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hmCellTop b{font-size:15px;line-height:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmCellTop span{font-size:11px;color:var(--ink-2);display:inline-flex;align-items:center}
+.hmCellBody{font-size:13px;line-height:18px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hmCellMeta{font-size:12px;line-height:16px;color:var(--muted)}
+
+/* ===== Reservations — Flat Hairline Tape Chart ===== */
+.hmPlanner{display:flex;flex-direction:column;gap:20px}
+.hmPlannerTop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.hmPlannerNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hmPlannerMeta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hmStepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface)}
+.app .hmStepper button,.app .hmStepper input{border:0;border-radius:0;background:transparent;min-height:32px;padding:4px 8px;font-size:12px;box-shadow:none}
+.app .hmStepper input{width:auto;font-variant-numeric:tabular-nums;color:var(--ink);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.app .hmTodayBtn{min-height:32px;padding:4px 12px;font-size:12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+
+.hmTape{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.hmTape section{padding:0;margin:0;max-width:none}
+.hmTape h3{
+  display:flex;align-items:center;justify-content:space-between;padding:6px 14px;
+  margin:0;background:#fafaf9;border-bottom:1px solid var(--line);
+  font-size:11px;font-weight:600;color:var(--ink-2);
+}
+.hmTape h3 small{font-size:11px;font-weight:400;color:var(--muted)}
+.hmTapeHead,.hmTapeRow{display:grid;grid-template-columns:88px repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.hmTapeRow:last-child{border-bottom:0}
+.hmTapeHead{background:#fafaf9;border-bottom:1px solid var(--line-strong)}
+.hmTapeHead b{display:flex;align-items:center;padding:10px 14px;font-size:12px;font-weight:600;border-right:1px solid var(--line)}
+.hmTapeHead span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border-right:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hmTapeHead span:last-child{border-right:0}
+.hmTapeHead span em{font-style:normal;font-size:11px;color:var(--muted)}
+.hmTapeHead span strong{font-size:13px;font-weight:600;color:var(--ink)}
+.hmTapeHead span small{font-size:11px;color:var(--muted)}
+.hmTapeHead span[data-today=true]{background:#f0f0ed}
+.hmTapeHead span[data-today=true] strong{color:var(--ink)}
+.hmTapeRow>b{display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--line);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.hmTrack{grid-column:2/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(44px,auto)}
+.app .hmSlot{padding:0;border:0;border-radius:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);box-shadow:none}
+.app .hmSlot:last-child{border-right:0}
+.app .hmSlot[data-today=true]{background:#fafaf8}
+.app .hmSlot:hover:not(:disabled){background:#f4f4f2;color:var(--ink)}
+.hmSlot svg{visibility:hidden;width:14px;height:14px}
+.hmSlot:is(:hover,:focus-visible):enabled svg{visibility:visible}
+.app .hmStayBar{
+  margin:6px 4px;padding:4px 10px;border:1px solid #d9d9d3;border-left:2px solid var(--st-occ);
+  border-radius:4px;background:#f3f6f4;color:var(--ink);display:flex;align-items:center;justify-content:space-between;
+  gap:6px;z-index:1;min-width:0;text-align:left;box-shadow:none;
+}
+.app .hmStayBar:hover:not(:disabled){border-color:#9e9e96;background:#ebefed}
+.app .hmStayBar.reserved,.app .hmStayBar.arrivals{border-left-color:var(--st-res);background:#faf6ee;border-color:#e8dcc6}
+.app .hmStayBar.departed{border-left-color:var(--st-avl);background:#f5f5f3}
+.hmStayBar b{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmStayBar span{font-size:11px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+
+.app .pendingReservations{margin-top:24px;padding:0;border:0;background:transparent}
+.pendingReservations h2{font-size:14px;font-weight:600;margin:0 0 12px}
+.pendingReservations table{border:1px solid var(--line);border-radius:6px;overflow:hidden;border-collapse:collapse}
+.pendingReservations th{font-size:12px;font-weight:500;color:var(--muted);background:#fafaf9;border-bottom:1px solid var(--line)}
+.pendingReservations td{font-size:13px;border-bottom:1px solid var(--line)}
+.pendingReservations tr:last-child td{border-bottom:0}
+.pendingReservations .actions button{min-height:30px;padding:4px 10px;font-size:12px;border-radius:5px}
+
+/* ===== Mobile — Clean Native Hairline Lists (zero fake dark wallet cards) ===== */
+.hmMobile{display:flex;flex-direction:column;gap:16px}
+.hmDateRow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hmStatGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:4px}
+.app .hmStatGrid button{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 4px 12px;
+  border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;text-align:left;
+}
+.app .hmStatGrid button:nth-child(odd){border-right:1px solid var(--line);padding-right:12px}
+.app .hmStatGrid button:nth-child(even){padding-left:16px}
+.app .hmStatGrid button:nth-last-child(-n+2){border-bottom:0}
+.hmStatGrid span{font-size:12px;color:var(--muted)}
+.hmStatGrid strong{font-size:22px;line-height:28px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.hmTabs{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.app .hmTabs button{
+  padding:8px 0;min-height:40px;border:0;border-bottom:2px solid transparent;border-radius:0;
+  background:transparent;box-shadow:none;font-size:14px;font-weight:500;color:var(--muted);
+}
+.app .hmTabs button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.app .hmTabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);background:transparent}
+.hmTabs em{font-style:normal;font-size:12px;color:#999992;margin-left:4px;font-variant-numeric:tabular-nums}
+
+.hmSection{display:flex;flex-direction:column;gap:8px}
+.hmSubHead{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;color:var(--muted);padding:12px 0 4px}
+.hmList{border-top:1px solid var(--line)}
+.app .hmRow,.hmRowStatic{
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:12px 0;min-height:58px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:transparent;box-shadow:none;text-align:left;
+}
+.app .hmRow:hover:not(:disabled){background:#fafaf9}
+.hmRoomNo{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmRowText{min-width:0}
+.hmRowText b,.hmRowText small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmRowText b{font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
+.hmRowText small{font-size:12px;line-height:16px;color:var(--muted)}
+.hmRowEnd{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hmRowEnd svg{width:15px;height:15px;color:var(--muted)}
+.app .hmInlineBtn{min-height:34px;padding:4px 12px;font-size:12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);box-shadow:none}
+.hmMutedDash{color:var(--muted);padding-right:6px}
+
+.hmChartBlock{padding-top:4px;gap:16px}
+.hmChartTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hmChartTop small{display:block;font-size:12px;color:var(--muted)}
+.hmChartTop strong{display:block;font-size:28px;line-height:32px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmBars{
+  position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;
+  height:184px;padding-top:18px;border-bottom:1px solid var(--line);
+}
+.app .hmBars button{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-rows:1fr 34px}
+.hmBars .hmBarCol i{left:20%;width:60%;background:#e2e2dd}
+.hmBars button[aria-pressed=true] .hmBarCol i{background:var(--ink)}
+
+.hmWeekBar{display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.app .hmWeekBar button{min-width:36px;min-height:36px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;box-shadow:none;display:grid;place-items:center}
+.app .hmWeekBar button svg{width:16px;height:16px}
+.app .hmWeekBar button.hmTextLink{border:0;width:auto;padding-inline:8px;margin-left:auto}
+.hmWeekBar b{flex:1;text-align:center;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.hmDayStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.app .hmDayStrip button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;
+  border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:var(--muted);
+}
+.app .hmDayStrip button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.hmDayStrip span{font-size:11px}
+.hmDayStrip b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hmDayStrip small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Responsive shell & legacy route safety */
 @media screen and (max-width:1060px){
-.overviewGrid{grid-template-columns:1fr;gap:12px}
-.figures{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.app .figures .metric{min-height:104px;padding:12px}
-.figures .metric>svg{display:none}
-.figures .metric i{position:absolute;top:12px;right:12px;width:30px;height:30px}
-.overviewGrid .metric strong{margin:0;font-size:23px}
-.nightGraph{min-height:290px}
-.app .weekHead,.app .vacancy{display:none}
-.weekRow{grid-template-columns:48px minmax(0,1fr)}
-.weekRow>b{padding:8px;font-size:13px}
-.calendarTrack{display:flex;flex-direction:column;justify-content:center;min-height:57px}
-.app .ribbon{min-height:55px;margin:4px;padding:6px 10px}
-.ribbon.short span+span,.ribbon small{display:block}
-.ribbon small{color:var(--fg);margin-top:4px;font-size:12px}
-.phoneVacancy,.blockedRoom{display:block;color:var(--muted);font-size:12px;padding:0 9px}
-
-.phoneVacancy button{display:inline-flex;margin:3px;min-height:44px}
-
-
+  .hmSplit{grid-template-columns:1fr;gap:28px}
+  .hmChartPane{padding-right:0}
+  .hmQueuePane{padding-left:0;border-left:0;padding-top:24px;border-top:1px solid var(--line)}
+  .hmFloorCells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hmFloorLine{grid-template-columns:1fr}
+  .hmFloorIdx{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media screen and (max-width:800px){
-.app .navLabel{display:none}
-.app>main>section:not(:has(.pocket)),.staffApp>section{padding:20px 15px 30px}
-.app>main>header.phoneHead,.staffApp>header.phoneHead{height:57px;padding:6px 15px;border-bottom:1px solid #e8eeeb;background:#fff;gap:6px}
-.phoneHead .propertyMenu{min-height:44px;gap:7px;min-width:0}
-.phoneHead .mark{width:21px;height:24px;background:transparent;color:#202e29}
-.phoneHead .mark svg{width:19px;height:19px}
-.phoneHead .hotelLabel b{font-size:14px;letter-spacing:-.35px}
-.phoneHead .hotelLabel small{font-size:10px;color:#52655c}
-.app .phoneHead .sync{margin-left:auto;flex-shrink:0}
-.app .phoneHead .findMobile,.app .roomTools button{width:44px;height:44px;flex-shrink:0;padding:0}
-.app .pageTitle h1,.staffApp h1{font-size:24px;letter-spacing:-.8px;min-width:0;overflow-wrap:anywhere}
-.app>main>section .pageTitle{display:flex;flex-wrap:wrap;margin-bottom:15px;align-items:center}
-.app>main>section .pageTitle button,.app .cap button,.app .roomTiles button,.app .weekTools :is(button,input),.app .roomPay button,.app .actions button,dialog button,.app .roomSheet button,.app .reports button,.app .setup button,.app .workspace button,.app .guestBox button{min-height:44px}
-.app>main>section .pageTitle button{border-radius:7px;padding:8px 10px;font-size:12px;gap:6px}
-.app .overviewPage .toBookings svg{width:15px;height:15px}
-.figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.app .figures .metric{min-height:81px;padding:12px;gap:7px}
-.figures .metric i{right:12px;top:12px}
-.figures .metric i svg{width:16px;height:16px}
-.overviewGrid .metric span,.app .weekFilter button{font-size:12px}
-.overviewGrid article,.app .pendingReservations{padding:15px}
-.overviewGrid .cap h2{font-size:15px}
-.nightGraph{min-height:282px}
-.nightGraph strong{font-size:23px;margin:11px 0 4px}
-.app .cap select{max-width:42%;padding-inline:5px;min-height:40px}
-.bars{gap:2%}
-.app .bars button{font-size:11px}
-.overviewGrid .chartNote{font-size:11px}
-.app .arrivalRow{gap:7px}
-.app .arrivalRow b{font-size:13px}
-.app .arrivalRow small{font-size:11px}
-.roomTiles{grid-template-columns:repeat(5,minmax(0,1fr))}
-.app .weekFilter button{padding:7px}
-.weekTools,.weekFilter{gap:4px}
-.weekMove{width:100%;justify-content:space-between}
-.app .weekMove button{padding:5px;min-width:44px}
-.app .weekMove input{min-width:0;padding:5px;flex:1}
-.app>aside nav{background:white;padding:5px 4px max(5px,env(safe-area-inset-bottom));border-top:1px solid #dee6e1;box-shadow:0 -3px 12px #112e2005;grid-template-columns:repeat(5,minmax(0,1fr))}
-.app>aside nav.limited{grid-template-columns:repeat(4,minmax(0,1fr))}
-.app>aside nav button{min-height:54px;gap:4px;margin:0;padding:4px 1px;min-width:0;font-size:11px;letter-spacing:-.25px;white-space:normal;line-height:1.15;overflow-wrap:anywhere;text-align:center}
-.app>aside nav button svg{width:18px;height:18px}
-.app .roomList .room[data-state] strong{padding:5px;border-radius:8px;min-height:42px;display:grid;place-items:center;font-size:16px;overflow-wrap:anywhere}
-.app .roomList .room .badge{font-size:11px;gap:3px;padding:4px}
-.app .roomList .room{gap:7px}
-.app .roomSheet .initial{background:var(--soft)}
-.app .pocket .roomPay{border-top:1px solid var(--line);background:white;color:var(--ink)}
-.app .pocket .roomPay :is(small,b,strong){color:var(--ink)}
-.app .roomSheet .choices,.app .roomSheet .billBody{overflow-wrap:anywhere}
-.app .phoneGroup>summary,.app .workspace summary,.app .roomSheet summary{min-height:46px}
+  .app .navLabel{display:none}
+  .app>main>section:not(:has(.pocket)),.staffApp>section{padding:16px 16px 88px}
+  .app>main>header.phoneHead,.staffApp>header.phoneHead{height:54px;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--page);gap:8px}
+  .phoneHead .mark{width:24px;height:24px;background:var(--ink);color:#ffffff;border-radius:6px}
+  .phoneHead .mark svg{width:15px;height:15px}
+  .phoneHead .hotelLabel b{font-size:14px;font-weight:600}
+  .phoneHead .hotelLabel small{font-size:11px;color:var(--muted)}
+  .app .phoneHead .findMobile{width:40px;height:40px;padding:0;flex-shrink:0}
+  .app .pageTitle h1,.staffApp h1{font-size:22px;line-height:28px}
+  .app>main>section .pageTitle{display:flex;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .app>aside nav{background:var(--page);padding:4px 4px max(4px,env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:none;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .app>aside nav button{min-height:52px;gap:4px;margin:0;padding:4px 2px;font-size:11px;color:var(--muted)}
+  .app>aside nav button.chosen{background:transparent;color:var(--ink);font-weight:600}
 }
-@media screen and (max-width:365px){
-.app>main>section:not(:has(.pocket)),.staffApp>section{padding-inline:11px}
-.app .pageTitle h1{font-size:22px}
-.app>aside nav button{font-size:10px}
-.app .roomList .room .badge svg{display:none}
-.roomTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-.app .weekMove input{font-size:12px}
-.app .roomList .room .badge{font-size:10px}
-}
-
-@media screen{
-.app>aside nav button.chosen,.app>aside nav button.chosen:not(:disabled):hover{background:#087756;color:white;border-radius:7px}
-.app .bars button{grid-template-columns:minmax(0,1fr);justify-content:stretch}
-.app .bars button span{justify-self:stretch}
-.app .weekMove button,.app .findMobile,.app .cap button,.finder button{min-width:38px}
-.app .deskHeader b{color:#14201c}
-.app .stay .privacy,.app .menu .room svg,.app .roomSheet svg,.app .datesSheet summary svg{color:#07674b}
-.app .desk .room .badge svg{color:inherit}
-.app .stats .selected span{background:transparent}
-.app .deskSummary .deskTop h1{font-size:21px;letter-spacing:-.7px}
-.app .roomList .room[data-state] strong{padding-inline:2px;font-size:15px}
-.app .roomList .room[data-state]{grid-template-columns:45px minmax(0,1fr) auto 12px}
-.app .roomList{padding-inline:11px}
-.app .weekTable :focus-visible{outline-offset:-3px}
-.app .weekTable .ribbon:focus-visible{z-index:2}
-.staffApp>header{border-bottom:1px solid var(--line);background:white}
-.staffApp>section>h1{margin-bottom:18px}
-.staffApp article{border-radius:13px}
-.staffApp>section{max-width:1360px}
-}
-@media screen and (max-width:800px){
-.app .roomTiles button,.phoneVacancy button,.app .weekMove button,.app .phoneHead .findMobile,.app .cap button,.finder button{min-width:44px}
-.app .bars button{grid-template-columns:minmax(0,1fr);justify-content:stretch}
-.app>aside nav button.chosen{border-radius:7px}
-.app .phoneHead .sync{max-width:33vw;white-space:normal;overflow-wrap:anywhere}
-}
-
-@media screen{
-.app .slotPick,.app .freeDates{display:none}
-.app #detail .openStay{background:#e0f4eb;color:#086046}
-.app .weekTable .vacancy:focus-visible{z-index:2}
-.app .weekTable .vacancy:disabled{cursor:default}
-.staffApp>section>h1{font-size:24px}
-.app .ribbon.short{padding-inline:7px}
-.app .ribbon.short span+span{display:block;max-width:100%;font-size:11px}
-.app .weekMove :is(button,input){min-height:40px}
-}
-@media screen and (min-width:1061px){
-.app .ribbon.short{display:grid;grid-template-columns:1fr;gap:1px;justify-items:start;padding-block:4px}
-.app .ribbon.short span:first-child{width:100%}
-}
-@media screen and (max-width:1060px){
-.app .weekRow>b:has(.slotPick){padding:0;justify-content:center}
-.app .slotPick,.app .freeDates{display:flex;min-height:44px;border:0;color:#0b664c}
-.app .slotPick{width:100%;flex-direction:column;gap:3px;font-size:13px;overflow-wrap:anywhere;padding:3px;white-space:normal}
-.app .slotPick svg{width:14px;height:14px}
-.slotPick+span{display:none}
-.app .freeDates{font-size:12px;justify-content:space-between;white-space:normal}
-.app .ribbon.short span+span{max-width:45%}
-}
-
-/* Keep the workspace rail visible at tablet widths, including landscape phones. */
 @media screen and (min-width:801px) and (max-width:999px){
-.app{display:grid;grid-template-columns:158px minmax(0,1fr)}
-.app>aside{height:100dvh;position:sticky;top:0;border-right:1px solid var(--line)}
-.app>aside nav{display:block;overflow:visible}
-.app>aside nav button{width:100%;white-space:normal;padding:10px 8px;font-size:13px;gap:8px;overflow-wrap:anywhere}
-.app>aside .practice{display:block}
-.app .mobileWarning{display:none}
-.app .desk .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.app>main>section{padding-inline:18px}
-.app .deskHeader b{max-width:19%}
-.app .openSearch{width:120px}
-.app .deskHeader .languageTitle{display:none}
-.app .deskHeader label>svg{display:none}
+  .app{grid-template-columns:168px minmax(0,1fr)}
+  .app>aside{height:100dvh;position:sticky;top:0;border-right:1px solid var(--line)}
 }
-@media screen and (min-width:801px) and (max-width:1130px){
-.app .deskHeader>span:not(.sync){display:none}
-.app .figures{grid-template-columns:1fr 1fr}
-.app .deskHeader button,.app .deskHeader select{font-size:12px}
-.app .deskHeader select{max-width:114px}
-}
-
-@media screen and (min-width:801px) and (max-width:1199px){
-.app .deskHeader .openSearch{width:44px;min-height:44px;padding:0;flex:none}
-.app .deskHeader .openSearch span{display:none}
+@media screen and (prefers-reduced-motion:reduce){
+  .app *,.app *::before,.app *::after{animation:none!important;transition:none!important}
 }
